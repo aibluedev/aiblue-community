@@ -1,0 +1,77 @@
+.dashboard-layout {
+    max-width: 70rem;
+}
+
+.dashboard-heading {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: linear-gradient(
+        120deg,
+        var(--card),
+        color-mix(in srgb, var(--brand) 12%, var(--card))
+    );
+    padding: clamp(1rem, 4vw, 2rem);
+}
+
+.dashboard-metric,
+.dashboard-status > div {
+    min-width: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--muted);
+    padding: 0.85rem;
+}
+
+.dashboard-alert {
+    border-inline-start: 3px solid var(--brand);
+}
+
+.dashboard-activity-chart {
+    display: block;
+    width: min(100%, 9rem);
+    height: 3.5rem;
+    margin-top: 0.65rem;
+}
+
+.dashboard-chart-axis {
+    stroke: var(--border);
+}
+
+.dashboard-chart-primary {
+    fill: var(--brand);
+}
+
+.dashboard-chart-secondary {
+    fill: var(--success);
+}
+
+.dashboard-ring-primary {
+    stroke: var(--brand);
+}
+
+.dashboard-ring-secondary {
+    stroke: var(--success);
+}
+
+.dashboard-key-primary::before,
+.dashboard-key-secondary::before {
+    display: inline-block;
+    width: 0.55rem;
+    height: 0.55rem;
+    margin-inline-end: 0.4rem;
+    border-radius: 50%;
+    background: var(--brand);
+    content: '';
+}
+
+.dashboard-key-secondary::before {
+    background: var(--success);
+}
+
+.dashboard-commerce-chart {
+    display: block;
+    width: 100%;
+    max-width: 35rem;
+    height: 7rem;
+    margin: 0.75rem auto 0;
+}

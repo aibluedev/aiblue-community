@@ -1,0 +1,8 @@
+{
+    "schema": "aiblue.rich/1",
+    "type": "callout",
+    "title": "Reference resolution fixture",
+    "tone": "neutral",
+    "body": "Reference IDs require an authorized lookup.",
+    "source_refs": ["fixture-source-1"]
+}

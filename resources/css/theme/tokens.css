@@ -1,0 +1,122 @@
+/* aiBlue theme contract v1. Plain CSS; no framework or application selectors. */
+:root {
+    /* Fixed white backing required for the official full-color Google identity mark. */
+    --identity-mark-surface: #fff;
+    --font-body: 'Inter Tight', ui-sans-serif, system-ui, sans-serif;
+    --font-code: ui-monospace, SFMono-Regular, Consolas, monospace;
+    --text-caption: 0.75rem;
+    --text-small: 0.875rem;
+    --text-body: 1rem;
+    --text-title: clamp(1.75rem, 3vw, 2.25rem);
+    --leading-body: 1.6;
+    --leading-heading: 1.2;
+    --weight-normal: 400;
+    --weight-medium: 500;
+    --weight-semibold: 600;
+    --space-unit: 0.25rem;
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-6: 1.5rem;
+    --space-8: 2rem;
+    --space-12: 3rem;
+    --space-16: 4rem;
+    --radius: 0.75rem;
+    --radius-control: 0.625rem;
+    --radius-panel: 1rem;
+    --radius-pill: 9999px;
+    --content-width: 64rem;
+    --reading-width: 44rem;
+    --auth-width: 25rem;
+    --navigation-width: 16rem;
+    --navigation-collapsed-width: 4rem;
+    --control-height: 2.75rem;
+    --motion-fast: 140ms;
+    --motion-normal: 200ms;
+    --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+    --disabled-opacity: 0.5;
+    --focus-width: 2px;
+    --focus-offset: 3px;
+
+    --background: #ffffff;
+    --foreground: #252525;
+    --card: #ffffff;
+    --card-foreground: var(--foreground);
+    --popover: #ffffff;
+    --popover-foreground: var(--foreground);
+    --primary: #252525;
+    --primary-foreground: #ffffff;
+    --secondary: #f3f3f3;
+    --secondary-foreground: #353535;
+    --muted: #f7f7f7;
+    --muted-foreground: #666666;
+    --accent: #ededed;
+    --accent-foreground: #252525;
+    --brand: #285bd4;
+    --brand-subtle: #edf2fd;
+    --destructive: #b42332;
+    --destructive-foreground: #ffffff;
+    --danger-subtle: #fff3f3;
+    --success: #226b44;
+    --success-subtle: #edf7f1;
+    --border: #e7e7e7;
+    --input: #d4d4d4;
+    --ring: #285bd4;
+    --overlay: rgb(0 0 0 / 0.4);
+    --qr-background: #ffffff;
+    --sidebar: #f8f8f8;
+    --sidebar-foreground: #454545;
+    --sidebar-primary: var(--primary);
+    --sidebar-primary-foreground: var(--primary-foreground);
+    --sidebar-accent: #ebebeb;
+    --sidebar-accent-foreground: #252525;
+    --sidebar-border: #eaeaea;
+    --sidebar-ring: var(--ring);
+    --shadow-control: 0 1px 2px rgb(0 0 0 / 0.03);
+    --shadow-panel: 0 4px 24px rgb(0 0 0 / 0.04);
+    --shadow-overlay: 0 12px 48px rgb(0 0 0 / 0.16);
+}
+
+.dark,
+[data-theme='dark'] {
+    color-scheme: dark;
+    --background: #000000;
+    --foreground: #ececec;
+    --card: #262626;
+    --popover: #2b2b2b;
+    --primary: #ececec;
+    --primary-foreground: #212121;
+    --secondary: #303030;
+    --secondary-foreground: #e3e3e3;
+    --muted: #292929;
+    --muted-foreground: #aaaaaa;
+    --accent: #363636;
+    --accent-foreground: #f0f0f0;
+    --brand: #91b3ff;
+    --brand-subtle: #29354d;
+    --destructive: #ff9ba4;
+    --destructive-foreground: #351419;
+    --danger-subtle: #382629;
+    --success: #8ad5a7;
+    --success-subtle: #24382c;
+    --border: #3b3b3b;
+    --input: #555555;
+    --ring: #91b3ff;
+    --overlay: rgb(0 0 0 / 0.6);
+    --sidebar: #181818;
+    --sidebar-foreground: #cccccc;
+    --sidebar-accent: #2c2c2c;
+    --sidebar-accent-foreground: #f0f0f0;
+    --sidebar-border: #2b2b2b;
+    --shadow-control: 0 1px 2px rgb(0 0 0 / 0.08);
+    --shadow-panel: 0 4px 24px rgb(0 0 0 / 0.08);
+    --shadow-overlay: 0 12px 48px rgb(0 0 0 / 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --motion-fast: 0ms;
+        --motion-normal: 0ms;
+    }
+}

@@ -1,0 +1,3 @@
+Google and the Google G logo are trademarks of Google LLC. Official identity asset, used to identify Google sign-in. Source and usage: https://developers.google.com/identity/branding-guidelines
+GitHub and the Invertocat logo are trademarks of GitHub, Inc. Official black/white assets, used to identify the GitHub integration. Source and permitted integration use: https://brand.github.com/foundations/logo
+These marks are not aiBlue artwork or an endorsement. See docs/provenance/identity-brand-assets.json for original asset URLs and checksums.

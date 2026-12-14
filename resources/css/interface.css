@@ -1,0 +1,185 @@
+/* Platform composition. Portable definitions are in theme/tokens.css. */
+@layer base {
+    * {
+        @apply border-border;
+    }
+    html {
+        background: var(--background);
+    }
+    body {
+        @apply bg-background text-foreground;
+        font-family: var(--font-body);
+        font-size: var(--text-body);
+        line-height: var(--leading-body);
+    }
+    button,
+    input,
+    select,
+    textarea {
+        font: inherit;
+    }
+    button:not(:disabled),
+    select {
+        cursor: pointer;
+    }
+    :where(a, button, input, select, textarea, [tabindex]):not(
+            [data-slot]
+        ):focus-visible {
+        outline: var(--focus-width) solid var(--ring);
+        outline-offset: var(--focus-offset);
+    }
+    :where(button, a, input, select) {
+        transition-duration: var(--motion-fast);
+        transition-timing-function: var(--ease-standard);
+    }
+    :where(button, input, select):disabled {
+        opacity: var(--disabled-opacity);
+    }
+    ::selection {
+        background: var(--brand-subtle);
+        color: var(--foreground);
+    }
+}
+
+@layer components {
+    .page-title {
+        font-size: var(--text-title);
+        line-height: var(--leading-heading);
+        font-weight: var(--weight-semibold);
+        letter-spacing: -0.025em;
+        text-wrap: balance;
+    }
+    .page-description {
+        @apply max-w-2xl text-sm leading-relaxed text-muted-foreground;
+    }
+    .surface {
+        @apply rounded-xl border bg-card text-card-foreground;
+    }
+    .field-stack {
+        @apply grid gap-2;
+    }
+    .status-message {
+        @apply rounded-lg bg-success-subtle px-4 py-3 text-sm text-success;
+    }
+    .skip-link {
+        @apply sr-only;
+        &:focus {
+            @apply fixed top-3 left-3 z-[100] w-auto rounded-lg bg-background px-4 py-3 text-foreground shadow-lg;
+            clip-path: none;
+            clip: auto;
+            height: auto;
+            overflow: visible;
+        }
+    }
+    .locale-select {
+        @apply h-9 max-w-32 rounded-md border border-transparent bg-transparent px-2 text-sm text-muted-foreground hover:bg-accent hover:text-foreground;
+        & option {
+            background: var(--popover);
+            color: var(--foreground);
+        }
+    }
+    .auth-content {
+        width: 100%;
+        max-width: var(--auth-width);
+        margin-inline: auto;
+    }
+    .content-width {
+        width: 100%;
+        max-width: var(--content-width);
+        margin-inline: auto;
+    }
+    .reading-width {
+        width: 100%;
+        max-width: var(--reading-width);
+        margin-inline: auto;
+    }
+    [data-slot='input'] {
+        min-height: var(--control-height);
+        background: var(--background);
+    }
+    [data-slot='button'] {
+        font-weight: var(--weight-medium);
+    }
+    /* Popup lists remain locally scrollable, including long translated labels. */
+    [data-slot='dropdown-menu-content'],
+    [data-slot='dropdown-menu-sub-content'],
+    [data-slot='select-content'] {
+        max-inline-size: calc(100vw - 1rem);
+        overscroll-behavior: contain;
+    }
+    [data-slot='dropdown-menu-item'],
+    [data-slot='dropdown-menu-checkbox-item'],
+    [data-slot='dropdown-menu-radio-item'],
+    [data-slot='dropdown-menu-sub-trigger'],
+    [data-slot='select-item'] {
+        min-inline-size: 0;
+        overflow-wrap: anywhere;
+    }
+    @media (any-pointer: coarse) {
+        [data-slot='button'],
+        [data-slot='select-trigger'],
+        .locale-select {
+            min-inline-size: var(--control-height);
+            min-block-size: var(--control-height);
+        }
+        [data-slot='dropdown-menu-item'],
+        [data-slot='dropdown-menu-checkbox-item'],
+        [data-slot='dropdown-menu-radio-item'],
+        [data-slot='dropdown-menu-sub-trigger'],
+        [data-slot='select-item'],
+        [data-slot='select-scroll-up-button'],
+        [data-slot='select-scroll-down-button'] {
+            min-block-size: var(--control-height);
+        }
+    }
+    [data-slot='dialog-content'],
+    [data-slot='sheet-content'] {
+        box-shadow: var(--shadow-overlay);
+    }
+    /* Shared overlay bounds: long forms scroll inside the overlay at narrow
+       viewports and zoom rather than placing their actions off screen. */
+    [data-slot='dialog-content'] {
+        max-block-size: calc(100vh - 2rem);
+        max-block-size: calc(100dvh - 2rem);
+        overflow: auto;
+        overscroll-behavior: contain;
+    }
+    [data-slot='sheet-content'] {
+        max-block-size: 100vh;
+        max-block-size: 100dvh;
+        overflow: auto;
+        overscroll-behavior: contain;
+    }
+    [data-slot='dialog-dismiss'],
+    [data-slot='sheet-dismiss'] {
+        display: grid;
+        min-inline-size: var(--control-height);
+        min-block-size: var(--control-height);
+        place-items: center;
+        color: var(--foreground);
+    }
+    [data-slot='dialog-header'] {
+        padding-inline-end: var(--control-height);
+        overflow-wrap: anywhere;
+    }
+    [data-slot='sheet-header'] {
+        padding-inline-end: calc(var(--control-height) + 1.5rem);
+        overflow-wrap: anywhere;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* Project accents are scoped; global appearance preferences stay active. */
+[data-project-theme='neutral'] {
+    --brand: var(--foreground);
+    --brand-subtle: var(--muted);
+}

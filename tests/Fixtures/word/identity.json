@@ -1,0 +1,17 @@
+{
+    "synthetic-word.doc": {
+        "bytes": 10240,
+        "sha256": "cf2de425dc7f70c50764328d3643521459ef1876f84c12dfb14d9af052cb5a0f",
+        "classification": "SIMULATED original fixture"
+    },
+    "synthetic-large.docx": {
+        "bytes": 1025,
+        "sha256": "1849f7ae13c9506da9d0c00a2d1f7d27d96ab156880126e394fb4100f7bf785e",
+        "classification": "SIMULATED original fixture"
+    },
+    "synthetic-word.docx": {
+        "bytes": 5393,
+        "sha256": "f1cdd777105a45b5f97d8943945df956489f7be6b41ebf257194811e93955b06",
+        "classification": "SIMULATED original fixture"
+    }
+}

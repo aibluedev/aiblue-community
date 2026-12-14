@@ -1,0 +1,6 @@
+{
+    "schema": "aiblue.rich/1",
+    "type": "math",
+    "expression": "x + ``` + <script>literal</script>",
+    "display": false
+}

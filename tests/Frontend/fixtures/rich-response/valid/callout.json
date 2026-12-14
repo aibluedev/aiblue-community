@@ -1,0 +1,8 @@
+{
+  "schema": "aiblue.rich/1",
+  "type": "callout",
+  "title": "Illustrative plan",
+  "tone": "info",
+  "icon": "info",
+  "body": "This example is **synthetic**. No installation has changed."
+}

@@ -1,0 +1,27 @@
+{
+    "schema": "aiblue.rich/1",
+    "type": "sequence",
+    "title": "Illustrative message display",
+    "participants": [
+        {
+            "id": "runtime",
+            "label": "Runtime"
+        },
+        {
+            "id": "view",
+            "label": "Authorized view"
+        },
+        {
+            "id": "chat",
+            "label": "Chat"
+        }
+    ],
+    "messages": [
+        {
+            "from": "runtime",
+            "to": "runtime",
+            "label": "Not in v1 grammar",
+            "kind": "message"
+        }
+    ]
+}

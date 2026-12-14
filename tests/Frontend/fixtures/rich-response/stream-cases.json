@@ -1,0 +1,85 @@
+{
+  "status": "specification_cases_not_product_execution_results",
+  "cases": [
+    {
+      "id": "STR-01",
+      "input": "plain text delivered one Unicode code point at a time",
+      "expected": "same prefix display and terminal behavior as existing baseline"
+    },
+    {
+      "id": "STR-02",
+      "input": "all possible byte splits of a valid rich fence, with UTF-8 incremental decoding",
+      "expected": "only one component after an actual closing fence; no lost bytes"
+    },
+    {
+      "id": "STR-03",
+      "input": "a rich fence without its closing delimiter; terminal completion",
+      "expected": "inert source; no indefinite pending state"
+    },
+    {
+      "id": "STR-04",
+      "input": "unknown schema version between two ordinary paragraphs",
+      "expected": "both paragraphs and complete inert block source retained"
+    },
+    {
+      "id": "STR-05",
+      "input": "rich marker inside a longer outer code fence, blockquote or list example",
+      "expected": "no rich component created"
+    },
+    {
+      "id": "STR-06",
+      "input": "Stop during a rich fence; late provider receipt arrives",
+      "expected": "frozen eligible partial display; one existing accounting outcome; no formatting retry"
+    },
+    {
+      "id": "STR-07",
+      "input": "same output in repeated authorized polls; sequence unchanged",
+      "expected": "no duplicate blocks, no repeated layout work for unchanged completed blocks"
+    },
+    {
+      "id": "STR-08",
+      "input": "non-prefix replacement snapshot and shorter content",
+      "expected": "discard obsolete component state and follow baseline immediate replacement semantics"
+    },
+    {
+      "id": "STR-09",
+      "input": "active run becomes saved message during reload",
+      "expected": "same semantic content/order and no new model invocation"
+    },
+    {
+      "id": "STR-10",
+      "input": "source revocation or grounding expiry while chart is open",
+      "expected": "authorized restricted state replaces derivative; no copy/export of revoked content"
+    },
+    {
+      "id": "STR-11",
+      "input": "valid block followed by component import failure",
+      "expected": "text projection remains readable; other content unaffected"
+    },
+    {
+      "id": "STR-12",
+      "input": "25 valid blocks or aggregate JSON above 128 KiB",
+      "expected": "only admitted blocks enhanced; remaining content retained inert"
+    },
+    {
+      "id": "STR-13",
+      "input": "an ordinary user message containing a valid rich fence",
+      "expected": "untrusted source displayed; no assistant visual component"
+    },
+    {
+      "id": "STR-14",
+      "input": "rich body string itself includes a quoted fence marker",
+      "expected": "body SafeMarkdown only; no recursive component expansion"
+    },
+    {
+      "id": "STR-15",
+      "input": "RTL text, emoji surrogate pair, combining characters and split CRLF delimiters",
+      "expected": "preserve exact text and layout reading order"
+    },
+    {
+      "id": "STR-16",
+      "input": "replay and view-only toggles on a completed answer",
+      "expected": "no provider, mutation, payment, new reservation or duplicate receipt"
+    }
+  ]
+}

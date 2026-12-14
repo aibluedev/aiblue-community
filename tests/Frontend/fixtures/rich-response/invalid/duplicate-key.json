@@ -1,0 +1,7 @@
+{
+    "schema": "aiblue.rich/1",
+    "type": "callout",
+    "tone": "info",
+    "body": "a",
+    "body": "b"
+}

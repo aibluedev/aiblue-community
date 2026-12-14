@@ -1,0 +1,120 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://aiblue.dev/contracts/money-v1.schema.json",
+    "title": "Exact commercial money v1; not credits, payment proof or FX",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "schema",
+        "amount_minor",
+        "currency",
+        "minor_unit"
+    ],
+    "properties": {
+        "schema": {
+            "const": "aiblue.money.v1"
+        },
+        "amount_minor": {
+            "type": "string",
+            "pattern": "^(?:0|-?[1-9][0-9]{0,29})$"
+        },
+        "currency": {
+            "enum": [
+                "AUD",
+                "BHD",
+                "BRL",
+                "CAD",
+                "CHF",
+                "CLP",
+                "EUR",
+                "GBP",
+                "INR",
+                "JOD",
+                "JPY",
+                "KRW",
+                "KWD",
+                "MXN",
+                "OMR",
+                "TND",
+                "USD"
+            ]
+        },
+        "minor_unit": {
+            "enum": [
+                0,
+                2,
+                3
+            ]
+        }
+    },
+    "allOf": [
+        {
+            "if": {
+                "properties": {
+                    "currency": {
+                        "enum": [
+                            "CLP",
+                            "JPY",
+                            "KRW"
+                        ]
+                    }
+                }
+            },
+            "then": {
+                "properties": {
+                    "minor_unit": {
+                        "const": 0
+                    }
+                }
+            }
+        },
+        {
+            "if": {
+                "properties": {
+                    "currency": {
+                        "enum": [
+                            "EUR",
+                            "USD",
+                            "AUD",
+                            "INR",
+                            "BRL",
+                            "CAD",
+                            "GBP",
+                            "CHF",
+                            "MXN"
+                        ]
+                    }
+                }
+            },
+            "then": {
+                "properties": {
+                    "minor_unit": {
+                        "const": 2
+                    }
+                }
+            }
+        },
+        {
+            "if": {
+                "properties": {
+                    "currency": {
+                        "enum": [
+                            "BHD",
+                            "JOD",
+                            "KWD",
+                            "OMR",
+                            "TND"
+                        ]
+                    }
+                }
+            },
+            "then": {
+                "properties": {
+                    "minor_unit": {
+                        "const": 3
+                    }
+                }
+            }
+        }
+    ]
+}

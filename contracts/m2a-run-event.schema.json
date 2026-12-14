@@ -1,0 +1,748 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "M2A durable run event v2",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 2
+    },
+    "run_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "type": {
+      "enum": [
+        "run.started",
+        "message.delta",
+        "citation.added",
+        "context.supplied",
+        "usage.updated",
+        "tool.activity",
+        "reconciliation.recorded",
+        "run.completed",
+        "run.cancelled",
+        "run.failed",
+        "run.cancelling",
+        "run.reconciling",
+        "execution.not_dispatched",
+        "run.stop_requested",
+        "execution.failure",
+        "governance.result"
+      ]
+    },
+    "data": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema_version",
+    "run_id",
+    "sequence",
+    "occurred_at",
+    "type",
+    "data"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "run.started"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "message.delta"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string",
+                "maxLength": 100000
+              }
+            },
+            "required": [
+              "text"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "citation.added"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "web",
+                  "document"
+                ]
+              },
+              "url": {
+                "type": "string",
+                "pattern": "^https?://"
+              },
+              "title": {
+                "type": "string"
+              },
+              "source_version": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "chunk_id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "page": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "coverage": {
+                "type": "object"
+              },
+              "purpose": {
+                "enum": [
+                  "attachment_full_text",
+                  "knowledge_excerpt",
+                  "legacy_evidence"
+                ]
+              },
+              "meaning": {
+                "const": "supplied_context_not_proof_of_analysis"
+              }
+            },
+            "required": [
+              "kind",
+              "title"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "context.supplied"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "documents": {
+                "type": "array",
+                "maxItems": 20,
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "source_version": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "name": {
+                      "type": "string",
+                      "maxLength": 160
+                    },
+                    "extraction": {
+                      "type": "object"
+                    },
+                    "supplied_characters": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 64000
+                    },
+                    "supplied_pages": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 32
+                      },
+                      "uniqueItems": true,
+                      "minItems": 1,
+                      "maxItems": 32
+                    },
+                    "supplied_chunks": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 128
+                    },
+                    "strategy": {
+                      "const": "all_extracted_text"
+                    },
+                    "analysis_verified": {
+                      "const": false
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "source_version",
+                    "name",
+                    "extraction",
+                    "supplied_characters",
+                    "supplied_pages",
+                    "supplied_chunks",
+                    "strategy",
+                    "analysis_verified"
+                  ]
+                }
+              },
+              "analysis_verified": {
+                "const": false
+              }
+            },
+            "required": [
+              "documents",
+              "analysis_verified"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "usage.updated"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "tokens": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "basis": {
+                "enum": [
+                  "provider_reported",
+                  "provider_rejected",
+                  "operator_reviewed"
+                ]
+              },
+              "cost": {
+                "type": "null"
+              },
+              "currency": {
+                "type": "null"
+              }
+            },
+            "required": [
+              "tokens",
+              "basis",
+              "cost",
+              "currency"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "tool.activity"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "tool": {
+                "enum": [
+                  "web_search",
+                  "project_context"
+                ]
+              },
+              "status": {
+                "type": "string"
+              },
+              "call_id": {
+                "type": "string"
+              },
+              "arguments": {
+                "type": "object",
+                "maxProperties": 0
+              },
+              "result": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "profile_version": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "name",
+                  "profile_version"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "tool",
+              "status"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "reconciliation.recorded"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "operator_id": {
+                "type": "integer"
+              },
+              "reason": {
+                "type": "string",
+                "maxLength": 200
+              }
+            },
+            "required": [
+              "operator_id",
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "run.completed"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "state": {
+                "const": "completed"
+              },
+              "error_code": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "hold_retained": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "state"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "run.cancelled"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "state": {
+                "const": "cancelled"
+              },
+              "error_code": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "hold_retained": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "state"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "run.failed"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "state": {
+                "const": "failed"
+              },
+              "error_code": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "hold_retained": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "state"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "run.cancelling"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "state": {
+                "const": "cancelling"
+              },
+              "error_code": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "hold_retained": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "state"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "run.reconciling"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "state": {
+                "const": "reconciling"
+              },
+              "error_code": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "hold_retained": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "state"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "execution.not_dispatched"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "attempt_id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "reason": {
+                "const": "cancelled_before_dispatch"
+              },
+              "usage_reported": {
+                "const": false
+              }
+            },
+            "required": [
+              "attempt_id",
+              "reason",
+              "usage_reported"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "run.stop_requested"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "display_state": {
+                "const": "stopped"
+              },
+              "provider_cancellation": {
+                "const": "cooperative_transport_close"
+              },
+              "usage_may_be_charged": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "display_state",
+              "provider_cancellation",
+              "usage_may_be_charged"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "execution.failure"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "category": {
+                "enum": [
+                  "invalid_provider_json",
+                  "provider_connection_interrupted",
+                  "policy_or_scope",
+                  "execution_exception"
+                ]
+              }
+            },
+            "required": [
+              "category"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "governance.result"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "version",
+              "delivery",
+              "codes",
+              "output_sha256",
+              "checks",
+              "limitations",
+              "comprehension_verified",
+              "snapshot_digest",
+              "run_outcome"
+            ],
+            "properties": {
+              "version": {
+                "const": 1
+              },
+              "delivery": {
+                "enum": [
+                  "allowed",
+                  "warned"
+                ]
+              },
+              "codes": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "unsupported_full_document_review_claim",
+                    "evidence_inference_separation_not_explicit",
+                    "decision_eligibility_not_established"
+                  ]
+                }
+              },
+              "output_sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "checks": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "document_coverage_claim",
+                  "evidence_inference_labels",
+                  "decision_eligibility",
+                  "missing_information",
+                  "unsupported_claims",
+                  "critical_contradictions",
+                  "action_authorization"
+                ],
+                "properties": {
+                  "document_coverage_claim": {
+                    "type": "string"
+                  },
+                  "evidence_inference_labels": {
+                    "type": "string"
+                  },
+                  "decision_eligibility": {
+                    "type": "string"
+                  },
+                  "missing_information": {
+                    "type": "string"
+                  },
+                  "unsupported_claims": {
+                    "type": "string"
+                  },
+                  "critical_contradictions": {
+                    "type": "string"
+                  },
+                  "action_authorization": {
+                    "type": "string"
+                  }
+                }
+              },
+              "limitations": {
+                "type": "string",
+                "maxLength": 300
+              },
+              "comprehension_verified": {
+                "const": false
+              },
+              "snapshot_digest": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "run_outcome": {
+                "enum": [
+                  "completed",
+                  "cancelled",
+                  "failed",
+                  "reconciling"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+    "schema": "aiblue.rich/1",
+    "type": "chart",
+    "title": "Signed values and a missing point",
+    "kind": "line",
+    "labels": ["A", "B", "C", "D"],
+    "series": [
+        {
+            "label": "Example difference",
+            "values": [-2, null, 0, 3]
+        }
+    ],
+    "x_label": "Synthetic sample",
+    "y_label": "Difference",
+    "unit": "units"
+}

@@ -1,0 +1,39 @@
+{
+    "schema": "aiblue.rich/1",
+    "type": "sequence",
+    "title": "Illustrative message display",
+    "participants": [
+        {
+            "id": "runtime",
+            "label": "Runtime"
+        },
+        {
+            "id": "view",
+            "label": "Authorized view"
+        },
+        {
+            "id": "chat",
+            "label": "Chat"
+        }
+    ],
+    "messages": [
+        {
+            "from": "runtime",
+            "to": "view",
+            "label": "Committed text",
+            "kind": "message"
+        },
+        {
+            "from": "view",
+            "to": "chat",
+            "label": "Authorized snapshot",
+            "kind": "message"
+        },
+        {
+            "from": "chat",
+            "to": "view",
+            "label": "Next authorized poll",
+            "kind": "reply"
+        }
+    ]
+}

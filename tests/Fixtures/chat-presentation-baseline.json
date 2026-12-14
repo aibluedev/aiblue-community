@@ -1,0 +1,30 @@
+{
+    "schema": "aiblue.chat-presentation-no-core-unit-baseline.v1",
+    "source_ref": "Community6d072e192c61b31b2693999ca90835f451edce9f",
+    "Gateway_sha256": "a7e7feedb6881d3d3b64da2e76c643c8d0ca49a62f6df5ab857b94298132b6a6",
+    "CoreAuto_sha256": "55c0f64b91f1d54d23461d628ef90477747fe44367d5192e4ae38cb4cdbdb57c",
+    "fixture": "Public no-Core unit collaborators only; no DB/provider/real entitlement acceptance",
+    "FullGateway_sha256": "33221610904bed7443dcfcb65d03b3529ee5664aa16b288128f4d70a88039ebe",
+    "default_routing_summary": {
+        "configuration_version": 1,
+        "profile_digest": "synthetic-profile",
+        "assembly_sha256": "d47cca0fe068a827b2518c5f0772b4ba56d8f85b167e0b9a0190a1aa9c137a15",
+        "pricing_sha256": "synthetic-pricing",
+        "estimated_admission_units": 2572,
+        "requires_provider_count": false
+    },
+    "full_default_routing_summary": {
+        "configuration_version": 1,
+        "profile_digest": "synthetic-profile",
+        "assembly_sha256": "d47cca0fe068a827b2518c5f0772b4ba56d8f85b167e0b9a0190a1aa9c137a15",
+        "pricing_sha256": "synthetic-pricing",
+        "estimated_admission_units": 2544,
+        "requires_provider_count": false
+    },
+    "request_hashes": [
+        "2ae2b863690a4490d8f3788bd5bb932c2cffbb697ac4d640ed92ae2c1c5d1fd2",
+        "2ae2b863690a4490d8f3788bd5bb932c2cffbb697ac4d640ed92ae2c1c5d1fd2",
+        "576092fd33637b5abd11a5ab348c131c867c581ada0ef6e79baebcf03dca630d"
+    ],
+    "Full_source_ref": "75e0bf6549f182ede0cc838c8858d2f6f0531655"
+}

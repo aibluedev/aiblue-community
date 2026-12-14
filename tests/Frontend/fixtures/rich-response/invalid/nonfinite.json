@@ -1,0 +1,10 @@
+{
+    "schema": "aiblue.rich/1",
+    "type": "chart",
+    "kind": "bar",
+    "labels": ["x"],
+    "series": [{ "label": "x", "values": [NaN] }],
+    "x_label": "x",
+    "y_label": "y",
+    "unit": "u"
+}

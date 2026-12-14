@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aiblue.dev/contracts/credit-settlement.v1",
+  "title": "Proposed idempotent credit settlement projection for future CRM/payment modules; no external delivery",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "idempotency_key",
+    "tenant_id",
+    "workspace_id",
+    "execution_id",
+    "settlement_id",
+    "principal_id",
+    "type",
+    "policy_id",
+    "policy_version",
+    "rate_id",
+    "rate_version",
+    "currency",
+    "covered_cost_nanos",
+    "sale_reference_nanos",
+    "charged_credits",
+    "customer_payment_received",
+    "core_license_granted",
+    "delivery"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "idempotency_key": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "tenant_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "workspace_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "execution_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "settlement_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "principal_id": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "type": {
+      "const": "credit.settled"
+    },
+    "policy_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "policy_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "rate_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "rate_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "covered_cost_nanos": {
+      "type": "string",
+      "pattern": "^[0-9]+$"
+    },
+    "sale_reference_nanos": {
+      "type": "string",
+      "pattern": "^[0-9]+$"
+    },
+    "charged_credits": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000000
+    },
+    "customer_payment_received": {
+      "const": false
+    },
+    "core_license_granted": {
+      "const": false
+    },
+    "delivery": {
+      "const": "local_only"
+    }
+  }
+}

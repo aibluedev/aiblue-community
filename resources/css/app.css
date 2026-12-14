@@ -1,0 +1,101 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import './theme/fonts.css';
+@import './theme/tokens.css';
+@import './theme/tailwind.css';
+@import './interface.css';
+@import './panels.css';
+@import './dashboard.css';
+@import './analytics/dashboard.css';
+
+@source '../views';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@custom-variant dark (&:is(.dark *));
+
+.chat-workspace {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    flex-direction: column;
+}
+.chat-markdown {
+    overflow-wrap: anywhere;
+}
+.chat-markdown > :first-child {
+    margin-top: 0;
+}
+.chat-markdown p,
+.chat-markdown ul,
+.chat-markdown ol,
+.chat-markdown pre,
+.chat-markdown blockquote,
+.chat-markdown table {
+    margin-block: 0.85em;
+}
+.chat-markdown h1,
+.chat-markdown h2,
+.chat-markdown h3 {
+    margin-block: 1.2em 0.5em;
+    font-weight: 600;
+    line-height: 1.4;
+}
+.chat-markdown h1 {
+    font-size: 1.3em;
+}
+.chat-markdown h2 {
+    font-size: 1.15em;
+}
+.chat-markdown ul {
+    list-style: disc;
+    padding-inline-start: 1.5em;
+}
+.chat-markdown ol {
+    list-style: decimal;
+    padding-inline-start: 1.5em;
+}
+.chat-markdown li + li {
+    margin-top: 0.35em;
+}
+.chat-markdown a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.chat-markdown pre {
+    max-width: 100%;
+    overflow-x: auto;
+    padding: 1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--muted);
+    font-size: 0.85em;
+    line-height: 1.7;
+}
+.chat-markdown :not(pre) > code {
+    border-radius: 0.25rem;
+    background: var(--muted);
+    padding: 0.1em 0.3em;
+    font-size: 0.9em;
+}
+.chat-markdown blockquote {
+    border-inline-start: 3px solid var(--border);
+    padding-inline-start: 1rem;
+    color: var(--muted-foreground);
+}
+.chat-markdown table {
+    border-collapse: collapse;
+    font-size: 0.9em;
+    width: 100%;
+}
+.chat-markdown th,
+.chat-markdown td {
+    border: 1px solid var(--border);
+    padding: 0.5em 0.75em;
+    text-align: start;
+}
+.chat-markdown th {
+    background: var(--muted);
+    font-weight: 600;
+}
+.chat-markdown input {
+    pointer-events: none;
+}

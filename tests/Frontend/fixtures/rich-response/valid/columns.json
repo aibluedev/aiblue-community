@@ -1,0 +1,14 @@
+{
+    "schema": "aiblue.rich/1",
+    "type": "columns",
+    "panels": [
+        {
+            "title": "Prepare",
+            "body": "Pin the final source and complete its checks."
+        },
+        {
+            "title": "Qualify",
+            "body": "Verify behavior on the exact signed artifact."
+        }
+    ]
+}

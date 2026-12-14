@@ -1,0 +1,28 @@
+{
+  "schema": "aiblue.rich/1",
+  "type": "table",
+  "title": "Illustrative coverage",
+  "headers": [
+    "Scenario",
+    "Count",
+    "Note"
+  ],
+  "rows": [
+    [
+      "Ordinary text",
+      12,
+      "Synthetic fixture"
+    ],
+    [
+      "Visual blocks",
+      9,
+      "Synthetic fixture"
+    ],
+    [
+      "Live calls",
+      null,
+      "Not measured"
+    ]
+  ],
+  "caption": "Numbers are fixture inputs, not production metrics."
+}

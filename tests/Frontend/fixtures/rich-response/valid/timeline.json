@@ -1,0 +1,22 @@
+{
+    "schema": "aiblue.rich/1",
+    "type": "timeline",
+    "title": "Illustrative implementation steps",
+    "items": [
+        {
+            "label": "Contract",
+            "body": "Freeze the schema and examples.",
+            "status": "complete"
+        },
+        {
+            "label": "Native components",
+            "body": "Implement and review the shared renderer.",
+            "status": "current"
+        },
+        {
+            "label": "Release qualification",
+            "body": "Run the exact-source acceptance.",
+            "status": "pending"
+        }
+    ]
+}

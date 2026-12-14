@@ -1,0 +1,22 @@
+{
+    "schema": "aiblue.rich/1",
+    "type": "table",
+    "title": "Illustrative statuses",
+    "headers": ["Check", "Result"],
+    "rows": [
+        ["Parser", "PASS"],
+        ["Apply", "NO-GO"],
+        ["Native", "PENDING"],
+        ["Review", "Notice"],
+        ["Context", "Info"],
+        ["Other", "Neutral"]
+    ],
+    "cell_semantics": [
+        [null, "success"],
+        [null, "danger"],
+        [null, "pending"],
+        [null, "warning"],
+        [null, "info"],
+        [null, "neutral"]
+    ]
+}

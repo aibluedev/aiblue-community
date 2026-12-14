@@ -1,0 +1,7 @@
+# Only during the ownership-verified browser setup. The host coordinator removes
+# this override and recreates app before starting any operational workers.
+services:
+    app:
+        env_file:
+            - ${COMMUNITY_APP_ENV_FILE:?}
+            - ${COMMUNITY_MIGRATION_ENV_FILE:?separate bootstrap-only migration secret required}

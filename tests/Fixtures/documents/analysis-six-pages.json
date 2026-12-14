@@ -1,0 +1,12 @@
+{
+    "kind": "original synthetic fixture",
+    "pages": 6,
+    "facts": ["AURORA-17", "INDIGO-42", "ZENITH-93", "731"],
+    "sha256": "90c022cbf1ed2c69fa68dbea43f3558b55c1110074b8faf17dc06eb819da32d9",
+    "assertions": [
+        "actual extracted text exceeds 10000 characters",
+        "ZENITH-93 occurs after character 10000",
+        "all six pages are supplied by analysis",
+        "knowledge retrieval remains a maximum of six excerpts"
+    ]
+}

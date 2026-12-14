@@ -1,0 +1,82 @@
+[
+    {
+        "en": "Discover",
+        "pt_BR": "Descobrir",
+        "es": "Descubrir"
+    },
+    {
+        "en": "My extensions",
+        "pt_BR": "Minhas extensões",
+        "es": "Mis extensiones"
+    },
+    {
+        "en": "Licenses and access",
+        "pt_BR": "Licenças e acesso",
+        "es": "Licencias y acceso"
+    },
+    {
+        "en": "Update Center",
+        "pt_BR": "Central de atualizações",
+        "es": "Centro de actualizaciones"
+    },
+    {
+        "en": "Choose a workspace to review its licenses and authorized project access. License access is separate from installation management.",
+        "pt_BR": "Escolha um workspace para consultar suas licenças e o acesso autorizado aos projetos. O acesso por licença é separado da administração da instalação.",
+        "es": "Elija un espacio de trabajo para consultar sus licencias y el acceso autorizado a los proyectos. El acceso por licencia es independiente de la administración de la instalación."
+    },
+    {
+        "en": "Manage workspace access",
+        "pt_BR": "Gerenciar acesso do workspace",
+        "es": "Gestionar el acceso al espacio de trabajo"
+    },
+    {
+        "en": "Select a workspace",
+        "pt_BR": "Selecionar um workspace",
+        "es": "Seleccionar un espacio de trabajo"
+    },
+    {
+        "en": "Included extensions, registered modules and existing rights. Code availability alone does not mean an extension is installed.",
+        "pt_BR": "Extensões incluídas, módulos registrados e direitos existentes. A disponibilidade de código, por si só, não significa que uma extensão esteja instalada.",
+        "es": "Extensiones incluidas, módulos registrados y derechos existentes. La disponibilidad de código por sí sola no significa que una extensión esté instalada."
+    },
+    {
+        "en": "Discover extensions. Availability, installation, licenses and connection are separate states.",
+        "pt_BR": "Descubra extensões. Disponibilidade, instalação, licenças e conexão são estados separados.",
+        "es": "Descubra extensiones. La disponibilidad, la instalación, las licencias y la conexión son estados independientes."
+    },
+    {
+        "en": "Registered version",
+        "pt_BR": "Versão registrada",
+        "es": "Versión registrada"
+    },
+    {
+        "en": "Not checked",
+        "pt_BR": "Não verificada",
+        "es": "Sin verificar"
+    },
+    {
+        "en": "Not registered",
+        "pt_BR": "Não registrada",
+        "es": "Sin registrar"
+    },
+    {
+        "en": "Code version",
+        "pt_BR": "Versão do código",
+        "es": "Versión del código"
+    },
+    {
+        "en": "Catalog reference version",
+        "pt_BR": "Versão de referência do catálogo",
+        "es": "Versión de referencia del catálogo"
+    },
+    {
+        "en": "Clear filters",
+        "pt_BR": "Limpar filtros",
+        "es": "Borrar filtros"
+    },
+    {
+        "en": "Discover extensions",
+        "pt_BR": "Descobrir extensões",
+        "es": "Descubrir extensiones"
+    }
+]

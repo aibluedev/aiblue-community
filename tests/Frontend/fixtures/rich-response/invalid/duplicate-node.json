@@ -1,0 +1,53 @@
+{
+    "schema": "aiblue.rich/1",
+    "type": "diagram",
+    "title": "Illustrative review route",
+    "direction": "TD",
+    "nodes": [
+        {
+            "id": "prepare",
+            "label": "Prepare source",
+            "kind": "start"
+        },
+        {
+            "id": "prepare",
+            "label": "Checks pass?",
+            "kind": "decision"
+        },
+        {
+            "id": "repair",
+            "label": "Repair and recheck",
+            "kind": "end"
+        },
+        {
+            "id": "qualify",
+            "label": "Qualify artifact",
+            "kind": "process"
+        },
+        {
+            "id": "release",
+            "label": "Release accepted",
+            "kind": "end"
+        }
+    ],
+    "edges": [
+        {
+            "from": "prepare",
+            "to": "checks"
+        },
+        {
+            "from": "checks",
+            "to": "repair",
+            "label": "No"
+        },
+        {
+            "from": "checks",
+            "to": "qualify",
+            "label": "Yes"
+        },
+        {
+            "from": "qualify",
+            "to": "release"
+        }
+    ]
+}

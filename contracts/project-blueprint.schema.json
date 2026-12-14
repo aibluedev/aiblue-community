@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Private project blueprint v1; references only",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9.-]+$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "name": {
+      "type": "string",
+      "maxLength": 100
+    },
+    "profile": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "digest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "id",
+        "digest"
+      ],
+      "additionalProperties": false
+    },
+    "modules": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "chat",
+          "knowledge",
+          "declarative-skills"
+        ]
+      }
+    },
+    "branding": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "theme": {
+          "enum": [
+            "neutral",
+            "blue"
+          ]
+        },
+        "mark": {
+          "enum": [
+            "chat",
+            "book"
+          ]
+        }
+      },
+      "required": [
+        "title",
+        "theme",
+        "mark"
+      ],
+      "additionalProperties": false
+    },
+    "knowledge_requirements": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 200
+      }
+    },
+    "identity_options": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "invitation",
+          "google",
+          "github"
+        ]
+      }
+    },
+    "commercial": {
+      "type": "object",
+      "properties": {
+        "entitlement": {
+          "type": "string",
+          "maxLength": 100
+        }
+      },
+      "required": [
+        "entitlement"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "id",
+    "version",
+    "name",
+    "profile",
+    "modules",
+    "branding",
+    "knowledge_requirements",
+    "identity_options",
+    "commercial"
+  ],
+  "additionalProperties": false
+}

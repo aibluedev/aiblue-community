@@ -1,0 +1,36 @@
+{
+    "schema": "aiblue.rich/1",
+    "type": "diagram",
+    "title": "Illustrative states",
+    "direction": "TD",
+    "nodes": [
+        {
+            "id": "start",
+            "label": "Start",
+            "kind": "start",
+            "semantic": "info"
+        },
+        {
+            "id": "review",
+            "label": "Review",
+            "kind": "decision",
+            "semantic": "pending"
+        },
+        {
+            "id": "end",
+            "label": "End",
+            "kind": "end",
+            "semantic": "danger"
+        }
+    ],
+    "edges": [
+        {
+            "from": "start",
+            "to": "review"
+        },
+        {
+            "from": "review",
+            "to": "end"
+        }
+    ]
+}

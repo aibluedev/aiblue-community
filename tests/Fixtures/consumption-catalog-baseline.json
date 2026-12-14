@@ -1,0 +1,24 @@
+{
+    "source_revision": "80ce108b50aa50c45337e2063045ef555bb76fd6",
+    "new_keys": [
+        "text.consumption.status.8957fd7a6540",
+        "text.dismiss.this.notice.a6edc3862620",
+        "text.no.internal.credits.are.available.in.the.selected.funding.account.0679efc7de51",
+        "text.one.or.no.attempt.slots.remain.in.this.recorded.period.review.hel.e11038791a60",
+        "text.review.plan.71146ca693e0",
+        "text.review.usage.c39675090258",
+        "text.subscription.execution.is.unavailable.authorized.history.remains.b832ad243de1",
+        "text.the.verified.paid.period.has.ended.review.your.plan.before.starti.0dfb837d797e",
+        "text.your.draft.stays.in.this.chat.review.links.open.a.new.tab.payment.f5610003050b"
+    ],
+    "source_messages": "2a87ac833bef2b0a3a9188625ffe19fb918a804409a04b56e7726aa99ab06d30",
+    "source_aliases": "f675617a97519d068b6311fbf62cb0bf86b697d1db88245e2b8098729aea988d",
+    "en": {
+        "messages": "2a87ac833bef2b0a3a9188625ffe19fb918a804409a04b56e7726aa99ab06d30",
+        "source_hashes": "ed99bd812f7108e03133c5ab78e6cf4b0d12658cedf9f8baa60c1f29d6f7f6dc"
+    },
+    "pt_BR": {
+        "messages": "abfb63e41107f553afdeac592d871272c6f043ae0eed76ace43dd027078ef6d3",
+        "source_hashes": "ed99bd812f7108e03133c5ab78e6cf4b0d12658cedf9f8baa60c1f29d6f7f6dc"
+    }
+}

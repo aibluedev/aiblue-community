@@ -1,0 +1,21 @@
+{
+    "schema": "aiblue.rich/1",
+    "type": "chart",
+    "title": "Illustrative workload",
+    "kind": "bar",
+    "labels": ["Text", "Table", "Diagram"],
+    "series": [
+        {
+            "label": "Same",
+            "values": [1, 2, 3]
+        },
+        {
+            "label": "Same",
+            "values": [4, 5, 6]
+        }
+    ],
+    "x_label": "Content class",
+    "y_label": "Count",
+    "unit": "fixtures",
+    "caption": "Synthetic example; not a latency benchmark."
+}

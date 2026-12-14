@@ -1,0 +1,255 @@
+name: aiblue-platform
+services:
+    app: &app
+        build: docker/php
+        image: aiblue-platform-php:dev
+        working_dir: /var/www/html
+        volumes:
+            - .:/var/www/html
+            - ./docker/php/platform.ini:/usr/local/etc/php/conf.d/platform.ini:ro
+            - private-objects:/var/www/html/storage/app/private
+            - parser-exchange:/var/www/html/storage/app/parser
+            - word-parser-exchange:/var/www/html/storage/app/parser-word
+            - website-exchange:/var/www/html/storage/app/website-exchange
+        depends_on:
+            postgres:
+                condition: service_healthy
+            redis:
+                condition: service_healthy
+        mem_limit: 512m
+    worker:
+        <<: *app
+        command:
+            [
+                php,
+                artisan,
+                queue:work,
+                --sleep=2,
+                --tries=1,
+                --max-time=3600,
+                --memory=128,
+            ]
+        restart: unless-stopped
+        mem_limit: 192m
+    documents-worker:
+        <<: *app
+        command:
+            [
+                php,
+                artisan,
+                queue:work,
+                --queue=documents,
+                --sleep=2,
+                --tries=1,
+                --timeout=300,
+                --max-time=3600,
+                --memory=256,
+            ]
+        restart: unless-stopped
+        mem_limit: 384m
+    voice-worker:
+        <<: *app
+        command:
+            [
+                php,
+                artisan,
+                queue:work,
+                --queue=voice,
+                --sleep=1,
+                --tries=1,
+                --timeout=190,
+                --max-time=3600,
+                --memory=128,
+            ]
+        restart: unless-stopped
+        mem_limit: 192m
+    transcription-worker:
+        <<: *app
+        command:
+            [
+                php,
+                artisan,
+                'queue:work',
+                '--queue=transcription',
+                '--sleep=1',
+                '--tries=1',
+                '--timeout=220',
+                '--max-time=3600',
+                '--memory=160',
+            ]
+        restart: unless-stopped
+        mem_limit: 256m
+    websites-worker:
+        <<: *app
+        command:
+            [
+                php,
+                artisan,
+                'queue:work',
+                '--queue=websites',
+                '--sleep=2',
+                '--tries=1',
+                '--timeout=150',
+                '--max-time=3600',
+                '--memory=128',
+            ]
+        restart: unless-stopped
+        mem_limit: 192m
+    website-fetcher:
+        build: docker/websites
+        image: aiblue-platform-websites:dev
+        networks: [website-outbound]
+        read_only: true
+        cap_drop: [ALL]
+        security_opt: [no-new-privileges:true]
+        pids_limit: 32
+        mem_limit: 192m
+        cpus: 1
+        tmpfs: ['/tmp:size=8m,mode=1777']
+        volumes: [website-exchange:/exchange]
+        restart: unless-stopped
+    audio-parser:
+        build: docker/audio
+        image: aiblue-platform-audio-parser:dev
+        network_mode: none
+        read_only: true
+        cap_drop: [ALL]
+        security_opt: [no-new-privileges:true]
+        pids_limit: 32
+        mem_limit: 320m
+        cpus: 1
+        tmpfs: ['/tmp:size=8m,mode=1777']
+        volumes: [parser-exchange:/exchange]
+        restart: unless-stopped
+    heartbeat-worker:
+        <<: *app
+        command:
+            [
+                php,
+                artisan,
+                queue:work,
+                '--queue=operations-heartbeat',
+                '--sleep=1',
+                '--tries=1',
+                '--timeout=10',
+                '--max-time=3600',
+                '--force',
+            ]
+        restart: unless-stopped
+        mem_limit: 128m
+    scheduler:
+        <<: *app
+        environment:
+            AIBLUE_ISOLATED_WORKER_HEARTBEAT: 'true'
+        command: [php, artisan, schedule:work]
+        restart: unless-stopped
+        mem_limit: 128m
+    web:
+        image: nginx:stable-alpine@sha256:47928bf67eb62a1863cb08d9ecb52d3e704304ba614eaee17884204677702951
+        ports:
+            - '127.0.0.1:8081:80'
+        volumes:
+            - ./public:/var/www/html/public:ro
+            - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+        depends_on:
+            - app
+        mem_limit: 64m
+    mailpit:
+        image: axllent/mailpit:latest@sha256:0790692be935ea4420d085694f7985b1f692ca6a8771ab0e0bd8ba75ac180498
+        ports:
+            - '127.0.0.1:8026:8025'
+        mem_limit: 64m
+    word-parser:
+        build:
+            context: docker/parser
+            dockerfile: Dockerfile.word
+        image: aiblue-platform-word-parser:dev
+        network_mode: none
+        read_only: true
+        cap_drop: [ALL]
+        security_opt: [no-new-privileges:true]
+        pids_limit: 32
+        mem_limit: 768m
+        cpus: 1
+        environment:
+            SOURCE_CAPACITY_ENABLED: ${SOURCE_CAPACITY_ENABLED:-true}
+            SOURCE_WORD_BYTES: ${SOURCE_WORD_BYTES:-52428800}
+            SOURCE_WORD_SEGMENTS: ${SOURCE_WORD_SEGMENTS:-2000}
+            SOURCE_EXTRACTED_CHARACTERS: ${SOURCE_EXTRACTED_CHARACTERS:-5000000}
+        tmpfs: ['/tmp:size=128m,mode=1777']
+        volumes: [word-parser-exchange:/exchange]
+        restart: unless-stopped
+    parser:
+        build: docker/parser
+        image: aiblue-platform-parser:dev
+        network_mode: none
+        read_only: true
+        cap_drop: [ALL]
+        security_opt: [no-new-privileges:true]
+        pids_limit: 32
+        mem_limit: 768m
+        cpus: 1
+        environment:
+            SOURCE_CAPACITY_ENABLED: ${SOURCE_CAPACITY_ENABLED:-true}
+            SOURCE_PDF_BYTES: ${SOURCE_PDF_BYTES:-52428800}
+            SOURCE_TEXT_BYTES: ${SOURCE_TEXT_BYTES:-5242880}
+            SOURCE_WORD_BYTES: ${SOURCE_WORD_BYTES:-52428800}
+            SOURCE_WORD_SEGMENTS: ${SOURCE_WORD_SEGMENTS:-2000}
+            SOURCE_PDF_PAGES: ${SOURCE_PDF_PAGES:-500}
+            SOURCE_EXTRACTED_CHARACTERS: ${SOURCE_EXTRACTED_CHARACTERS:-5000000}
+        tmpfs:
+            - /tmp:size=32m,mode=1777
+        volumes:
+            - parser-exchange:/exchange
+        restart: unless-stopped
+    postgres:
+        image: postgres:17-alpine@sha256:eee6c6e1b0894fa4fe0075eb054af9fd1cf39a35321c2d4110626cfe506411fb
+        environment:
+            POSTGRES_USER: platform_migrator
+            POSTGRES_PASSWORD: ${DB_MIGRATOR_PASSWORD:?Run scripts/configure-local.py first}
+            POSTGRES_DB: aiblue_platform
+            PLATFORM_RUNTIME_PASSWORD: ${DB_PASSWORD:?Run scripts/configure-local.py first}
+        volumes:
+            - postgres-data:/var/lib/postgresql/data
+            - ./docker/postgres/init.sh:/docker-entrypoint-initdb.d/init.sh:ro
+        healthcheck:
+            test:
+                [
+                    CMD-SHELL,
+                    'pg_isready -U platform_migrator -d aiblue_platform',
+                ]
+            interval: 5s
+            timeout: 3s
+            retries: 20
+        mem_limit: 256m
+    redis:
+        image: redis:7.4-alpine@sha256:57e4255cc971b1c8d6f8a6ca283ac01bc3ecdd914273ef6bfaede87aaecd6541
+        command:
+            [
+                redis-server,
+                --appendonly,
+                'yes',
+                --maxmemory,
+                96mb,
+                --maxmemory-policy,
+                noeviction,
+            ]
+        volumes:
+            - redis-data:/data
+        healthcheck:
+            test: [CMD, redis-cli, ping]
+            interval: 5s
+            timeout: 3s
+            retries: 20
+        mem_limit: 128m
+volumes:
+    postgres-data:
+    redis-data:
+    private-objects:
+    parser-exchange:
+    word-parser-exchange:
+    website-exchange:
+networks:
+    website-outbound:
+        # Dedicated public-site worker; no app, DB, private object or Core mounts.
+        driver: bridge

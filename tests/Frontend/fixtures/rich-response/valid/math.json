@@ -1,0 +1,7 @@
+{
+    "schema": "aiblue.rich/1",
+    "type": "math",
+    "title": "Mean of observed samples",
+    "expression": "\\bar{x}=\\frac{1}{n}\\sum_{i=1}^{n}x_i",
+    "display": true
+}

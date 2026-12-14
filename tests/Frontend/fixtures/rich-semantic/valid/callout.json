@@ -1,0 +1,7 @@
+{
+    "schema": "aiblue.rich/1",
+    "type": "callout",
+    "title": "Illustrative warning",
+    "body": "Synthetic example only.",
+    "tone": "danger"
+}

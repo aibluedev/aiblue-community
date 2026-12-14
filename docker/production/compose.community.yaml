@@ -1,0 +1,339 @@
+# Standalone Community installation. Never use the pilot environment, data or project name.
+name: aiblue-community
+x-source-capacity: &source-capacity
+    SOURCE_CAPACITY_ENABLED: ${SOURCE_CAPACITY_ENABLED:-true}
+    SOURCE_PDF_BYTES: ${SOURCE_PDF_BYTES:-52428800}
+    SOURCE_TEXT_BYTES: ${SOURCE_TEXT_BYTES:-5242880}
+    SOURCE_WORD_BYTES: ${SOURCE_WORD_BYTES:-52428800}
+    SOURCE_WORD_SEGMENTS: ${SOURCE_WORD_SEGMENTS:-2000}
+    SOURCE_PDF_PAGES: ${SOURCE_PDF_PAGES:-500}
+    SOURCE_EXTRACTED_CHARACTERS: ${SOURCE_EXTRACTED_CHARACTERS:-5000000}
+services:
+    app: &runtime
+        image: ${COMMUNITY_RUNTIME_IMAGE:?source-labeled runtime required}
+        platform: ${COMMUNITY_PLATFORM:-linux/amd64}
+        pull_policy: never
+        env_file: ${COMMUNITY_APP_ENV_FILE:?private runtime environment required}
+        environment: &runtime-environment
+            <<: *source-capacity
+            APP_ENV: production
+            APP_DEBUG: 'false'
+            AI_SERIALIZED_REQUEST_GUARD: 'true'
+            AIBLUE_PRIVATE_PACKAGES_PATH: ''
+            APP_URL: ${COMMUNITY_PUBLIC_URL:?trusted installation origin required}
+            LOG_CHANNEL: stderr
+            DB_CONNECTION: pgsql
+            DB_HOST: postgres
+            DB_DATABASE: aiblue_platform
+            DB_USERNAME: platform_runtime
+            REDIS_HOST: redis
+            REDIS_PREFIX: aiblue-community-
+        read_only: true
+        user: '82:82'
+        cap_drop: [ALL]
+        security_opt: [no-new-privileges:true]
+        pids_limit: 96
+        mem_limit: 384m
+        restart: unless-stopped
+        tmpfs:
+            - /tmp:size=64m,mode=1777
+            - /var/www/html/bootstrap/cache:size=16m,uid=82,gid=82,mode=0700
+        volumes:
+            - private-objects:/var/www/html/storage/app/private
+            - parser-exchange:/var/www/html/storage/app/parser
+            - word-parser-exchange:/var/www/html/storage/app/parser-word
+            - website-exchange:/var/www/html/storage/app/website-exchange
+            - framework:/var/www/html/storage/framework
+            - installer-state:/var/www/html/storage/app/installer
+        networks: [backend, egress]
+        depends_on:
+            postgres: { condition: service_healthy }
+            redis: { condition: service_healthy }
+    worker:
+        <<: *runtime
+        command:
+            [
+                php,
+                artisan,
+                queue:work,
+                --sleep=2,
+                --tries=1,
+                --timeout=960,
+                --max-time=3600,
+                --memory=128,
+            ]
+        mem_limit: 192m
+    documents-worker:
+        <<: *runtime
+        command:
+            [
+                php,
+                artisan,
+                queue:work,
+                --queue=documents,
+                --sleep=2,
+                --tries=1,
+                --timeout=300,
+                --max-time=3600,
+                --memory=192,
+            ]
+        mem_limit: 256m
+    websites-worker:
+        <<: *runtime
+        command:
+            [
+                php,
+                artisan,
+                queue:work,
+                --queue=websites,
+                --sleep=2,
+                --tries=1,
+                --timeout=150,
+                --max-time=3600,
+                --memory=128,
+            ]
+        mem_limit: 192m
+    voice-worker:
+        <<: *runtime
+        command:
+            [
+                php,
+                artisan,
+                queue:work,
+                --queue=voice,
+                --sleep=1,
+                --tries=1,
+                --timeout=190,
+                --max-time=3600,
+                --memory=96,
+            ]
+        mem_limit: 128m
+    transcription-worker:
+        <<: *runtime
+        command:
+            [
+                php,
+                artisan,
+                'queue:work',
+                '--queue=transcription',
+                '--sleep=1',
+                '--tries=1',
+                '--timeout=220',
+                '--max-time=3600',
+                '--memory=160',
+            ]
+        mem_limit: 256m
+    heartbeat-worker:
+        <<: *runtime
+        command:
+            [
+                php,
+                artisan,
+                queue:work,
+                '--queue=operations-heartbeat',
+                '--sleep=1',
+                '--tries=1',
+                '--timeout=10',
+                '--max-time=3600',
+                '--force',
+            ]
+        networks: [backend]
+        mem_limit: 128m
+    scheduler:
+        <<: *runtime
+        environment:
+            <<: *runtime-environment
+            AIBLUE_ISOLATED_WORKER_HEARTBEAT: 'true'
+        command: [php, artisan, schedule:work]
+        mem_limit: 96m
+    migrate:
+        <<: *runtime
+        profiles: [operations]
+        restart: 'no'
+        env_file:
+            - ${COMMUNITY_APP_ENV_FILE:?}
+            - ${COMMUNITY_MIGRATION_ENV_FILE:?separate privileged environment required}
+        command: [php, artisan, migrate, --database=migrator, --force]
+    volume-init:
+        image: ${COMMUNITY_RUNTIME_IMAGE:?}
+        platform: ${COMMUNITY_PLATFORM:-linux/amd64}
+        profiles: [operations]
+        user: '0:0'
+        network_mode: none
+        read_only: true
+        command:
+            [
+                sh,
+                -c,
+                'mkdir -p /framework/sessions /framework/views /framework/cache/data; chown 82:82 /objects /exchange /word-exchange /website-exchange /framework /framework/sessions /framework/views /framework/cache /framework/cache/data /installer; chmod 0700 /objects /installer',
+            ]
+        volumes:
+            [
+                private-objects:/objects,
+                parser-exchange:/exchange,
+                word-parser-exchange:/word-exchange,
+                website-exchange:/website-exchange,
+                framework:/framework,
+                installer-state:/installer,
+            ]
+    web:
+        image: ${COMMUNITY_WEB_IMAGE:?source-labeled web image required}
+        platform: ${COMMUNITY_PLATFORM:-linux/amd64}
+        pull_policy: never
+        read_only: true
+        tmpfs: [/var/cache/nginx, /var/run]
+        mem_limit: 64m
+        restart: unless-stopped
+        networks: [front, backend]
+        depends_on: [app]
+        volumes: [./nginx.community.conf:/etc/nginx/conf.d/default.conf:ro]
+    edge:
+        image: caddy:2-alpine@sha256:eb4d35b7452d1ab6171fbdbe8d9275b2301dad6dad92115d91e19fb9b24d510f
+        platform: ${COMMUNITY_PLATFORM:-linux/amd64}
+        ports: ['80:80', '443:443']
+        environment:
+            COMMUNITY_DOMAIN: ${COMMUNITY_DOMAIN:?installation domain required}
+        volumes:
+            - ./Caddyfile.community:/etc/caddy/Caddyfile:ro
+            - tls-data:/data
+            - tls-config:/config
+        mem_limit: 96m
+        restart: unless-stopped
+        networks: [front, egress]
+        depends_on: [web]
+    postgres:
+        # Compose file-backed secrets retain host permissions. Stage only the runtime
+        # password inside a private tmpfs before the official entrypoint drops root.
+        # Source a non-executable tmpfs copy instead of executing a host-mounted script.
+        entrypoint:
+            [
+                sh,
+                -ec,
+                'cp /run/aiblue-postgres-init.sh /docker-entrypoint-initdb.d/01-runtime.sh; chmod 0644 /docker-entrypoint-initdb.d/01-runtime.sh; mkdir -p /run/aiblue-pg-secrets; cp /run/secrets/pg_runtime_password /run/aiblue-pg-secrets/runtime; chown -R postgres:postgres /run/aiblue-pg-secrets; chmod 0700 /run/aiblue-pg-secrets; chmod 0400 /run/aiblue-pg-secrets/runtime; exec /usr/local/bin/docker-entrypoint.sh postgres',
+            ]
+        tmpfs:
+            [
+                '/run/aiblue-pg-secrets:size=1m,mode=0700',
+                '/docker-entrypoint-initdb.d:size=1m,mode=0755',
+            ]
+        image: postgres:17-alpine@sha256:eee6c6e1b0894fa4fe0075eb054af9fd1cf39a35321c2d4110626cfe506411fb
+        platform: ${COMMUNITY_PLATFORM:-linux/amd64}
+        environment:
+            PLATFORM_RUNTIME_PASSWORD_FILE: /run/aiblue-pg-secrets/runtime
+            POSTGRES_USER: platform_migrator
+            POSTGRES_DB: aiblue_platform
+            POSTGRES_PASSWORD_FILE: /run/secrets/pg_migrator_password
+        secrets: [pg_migrator_password, pg_runtime_password]
+        volumes:
+            - pg-data:/var/lib/postgresql/data
+            - ./init-postgres.sh:/run/aiblue-postgres-init.sh:ro
+        healthcheck:
+            test: [CMD, pg_isready, -U, platform_migrator, -d, aiblue_platform]
+            interval: 5s
+            timeout: 3s
+            retries: 20
+        mem_limit: 384m
+        restart: unless-stopped
+        networks: [backend]
+    redis:
+        image: redis:7.4-alpine@sha256:57e4255cc971b1c8d6f8a6ca283ac01bc3ecdd914273ef6bfaede87aaecd6541
+        platform: ${COMMUNITY_PLATFORM:-linux/amd64}
+        command:
+            [
+                redis-server,
+                --appendonly,
+                'yes',
+                --maxmemory,
+                64mb,
+                --maxmemory-policy,
+                noeviction,
+            ]
+        volumes: [redis-data:/data]
+        healthcheck:
+            test: [CMD, redis-cli, ping]
+            interval: 5s
+            timeout: 3s
+            retries: 20
+        mem_limit: 128m
+        restart: unless-stopped
+        networks: [backend]
+    word-parser:
+        image: ${COMMUNITY_WORD_PARSER_IMAGE:?source-labeled Word parser required}
+        platform: ${COMMUNITY_PLATFORM:-linux/amd64}
+        pull_policy: never
+        network_mode: none
+        read_only: true
+        cap_drop: [ALL]
+        security_opt: [no-new-privileges:true]
+        pids_limit: 32
+        mem_limit: 768m
+        cpus: 1
+        environment: *source-capacity
+        tmpfs: ['/tmp:size=128m,mode=1777']
+        volumes: [word-parser-exchange:/exchange]
+        restart: unless-stopped
+    website-fetcher:
+        image: ${COMMUNITY_WEBSITE_FETCHER_IMAGE:?source-labeled website fetcher required}
+        platform: ${COMMUNITY_PLATFORM:-linux/amd64}
+        pull_policy: never
+        networks: [website-outbound]
+        read_only: true
+        cap_drop: [ALL]
+        security_opt: [no-new-privileges:true]
+        pids_limit: 32
+        mem_limit: 192m
+        cpus: 1
+        tmpfs: ['/tmp:size=8m,mode=1777']
+        volumes: [website-exchange:/exchange]
+        restart: unless-stopped
+    parser:
+        environment: *source-capacity
+        image: ${COMMUNITY_PARSER_IMAGE:?source-labeled PDF/OCR parser required}
+        platform: ${COMMUNITY_PLATFORM:-linux/amd64}
+        pull_policy: never
+        network_mode: none
+        read_only: true
+        cap_drop: [ALL]
+        security_opt: [no-new-privileges:true]
+        pids_limit: 32
+        mem_limit: 768m
+        cpus: 1
+        tmpfs: ['/tmp:size=32m,mode=1777']
+        volumes: [parser-exchange:/exchange]
+        restart: unless-stopped
+    audio-parser:
+        image: ${COMMUNITY_AUDIO_IMAGE:?source-labeled audio parser required}
+        platform: ${COMMUNITY_PLATFORM:-linux/amd64}
+        pull_policy: never
+        network_mode: none
+        read_only: true
+        cap_drop: [ALL]
+        security_opt: [no-new-privileges:true]
+        pids_limit: 32
+        mem_limit: 320m
+        cpus: 1
+        tmpfs: ['/tmp:size=8m,mode=1777']
+        volumes: [parser-exchange:/exchange]
+        restart: unless-stopped
+secrets:
+    pg_migrator_password:
+        file: ${COMMUNITY_PG_MIGRATOR_SECRET:?private Postgres secret file required}
+    pg_runtime_password:
+        file: ${COMMUNITY_PG_RUNTIME_SECRET:?private runtime secret file required}
+networks:
+    backend: { internal: true }
+    front: { internal: true }
+    # Loopback-only ingress must not isolate provider clients from external DNS and HTTPS.
+    egress: { internal: false }
+    website-outbound: {}
+volumes:
+    pg-data: {}
+    redis-data: {}
+    private-objects: {}
+    parser-exchange: {}
+    word-parser-exchange: {}
+    website-exchange: {}
+    framework: {}
+    installer-state: {}
+    tls-data: {}
+    tls-config: {}

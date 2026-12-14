@@ -1,0 +1,25 @@
+# Dedicated Word worker: preserve the independently pinned PDF/OCR engine.
+FROM debian:trixie-slim@sha256:f6b08b09a05725f9431502d3b5714f5c4576e82c1a84fa1debe0c24a7e0c3ec4
+ARG SOURCE_SHA=unverified
+ARG SOURCE_DATE_EPOCH
+LABEL org.opencontainers.image.revision=$SOURCE_SHA
+# APT verifies the snapshot signature. Bind the immutable index before resolving the pair.
+RUN apt-get update -o APT::Update::Error-Mode=any \
+    && apt-get install --no-install-recommends -y ca-certificates=20250419+deb13u1 openssl=3.5.10-1~deb13u1 libssl3t64=3.5.10-1~deb13u1 openssl-provider-legacy=3.5.10-1~deb13u1 \
+       fonts-noto-core=20201225-2 fonts-noto-cjk=1:20240730+repack1-1 \
+    && printf '%s\n' \
+       'deb [check-valid-until=no] https://snapshot.debian.org/archive/debian/20261204T000000Z/ trixie-backports main' \
+       > /etc/apt/sources.list.d/word-backports.list \
+    && apt-get update -o APT::Update::Error-Mode=any \
+    && printf '%s  %s\n' 'b9d5d253060f019cfbe792ecd7f4486a6fbe4bcfcc2a2a643c35714bd8788f0e' /var/lib/apt/lists/snapshot.debian.org_archive_debian_20261204T000000Z_dists_trixie-backports_InRelease | sha256sum --check --strict - \
+    && apt-get install -t trixie-backports --no-install-recommends -y python3 python3-olefile \
+       libreoffice-writer-nogui=4:26.8.3.1-3~bpo13+1 python3-uno=4:26.8.3.1-3~bpo13+1 \
+    && /usr/bin/python3 -c "import uno, olefile" \
+    && dpkg-query -W -f='${Package}\t${Version}\n' > /usr/share/word-worker-packages.tsv \
+    && rm -rf /var/lib/apt/lists/* \
+       /var/cache/ldconfig/aux-cache \
+       /var/log/alternatives.log /var/log/dpkg.log \
+       /var/log/apt/history.log /var/log/apt/term.log
+COPY word.py word_convert.py word_service.py revision_export.py /
+USER 82:82
+CMD ["/usr/bin/python3", "-B", "/word_service.py"]

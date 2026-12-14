@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aiblue.dev/contracts/identity-management-event.v1",
+  "title": "Local identity/entitlement journal envelope, no external delivery",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "schema_version",
+    "type",
+    "subject_user_id",
+    "actor_id",
+    "scope",
+    "idempotency_key",
+    "occurred_at",
+    "data"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "type": {
+      "enum": [
+        "user.created",
+        "user.signed_in",
+        "profile.updated",
+        "account.status_changed",
+        "workspace.access_changed",
+        "plan.assigned",
+        "credits.adjusted",
+        "registration_policy.changed",
+        "profile_field.configured",
+        "plan.configured",
+        "payment_event.recorded",
+        "credit.rate_published",
+        "credit.policy_published",
+        "credit.policy_bound",
+        "credit.reserved",
+        "credit.unresolved",
+        "credit.settled",
+        "credit.released"
+      ]
+    },
+    "subject_user_id": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "actor_id": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tenant_id",
+        "workspace_id"
+      ],
+      "properties": {
+        "tenant_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "workspace_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "tenant_id": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "workspace_id": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "idempotency_key": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "data": {
+      "type": "object",
+      "maxProperties": 8
+    }
+  }
+}

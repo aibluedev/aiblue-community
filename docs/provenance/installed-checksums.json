@@ -1,0 +1,578 @@
+{
+    "bacon/bacon-qr-code": {
+        "version": "v3.1.1",
+        "installed_tree_sha256": "37a352b5dc81642bb5a8a6013b84d1047bdc4da04d82f88d5a4b736545517a33"
+    },
+    "brick/math": {
+        "version": "1.0.0",
+        "installed_tree_sha256": "f8be633d48b332c073bf2fe4a969de1e3c40d141990e0d66188ae7e8e47d2020"
+    },
+    "carbonphp/carbon-doctrine-types": {
+        "version": "3.2.1",
+        "installed_tree_sha256": "731f91cde7686bbfb355d335a4fb20fe3195d81b24334b896a3fe72227910345"
+    },
+    "dasprid/enum": {
+        "version": "1.0.7",
+        "installed_tree_sha256": "a7901eb7049fdfc2d599d2dda12276e56bd043084a66a7cf14d4d0b046ae9c34"
+    },
+    "dflydev/dot-access-data": {
+        "version": "v3.0.3",
+        "installed_tree_sha256": "6c66c7d328ffecfabb4f54c1c8bb8b33588b474b8ef0496ec97c7f323d390205"
+    },
+    "doctrine/deprecations": {
+        "version": "1.1.6",
+        "installed_tree_sha256": "8cc23bf509670b16c93f8c23aff8b3c82002898b08e7fc32698cd2df4e88c94e"
+    },
+    "doctrine/inflector": {
+        "version": "2.1.0",
+        "installed_tree_sha256": "ae0df1582b271629c5667c2493c4826b8c06f8ea6492bbdd6bb744f2420e5f5a"
+    },
+    "doctrine/lexer": {
+        "version": "3.0.3",
+        "installed_tree_sha256": "44618d15ac00daca4432319b25e5c6a90e2533dbff41666ede9fab058345b18b"
+    },
+    "dragonmantank/cron-expression": {
+        "version": "v3.6.1",
+        "installed_tree_sha256": "dd62ac9f679880e7b7df438ba89c215cb3bf3c399b15dd2ce77508eec926fa39"
+    },
+    "egulias/email-validator": {
+        "version": "4.0.4",
+        "installed_tree_sha256": "6e0866c66c8c036af41c18bd0a79e1075f9601ca5265a6e8d0adbfafec9d94c5"
+    },
+    "fakerphp/faker": {
+        "version": "v1.24.1",
+        "installed_tree_sha256": "e38e16b8e8f38e849de08977f7c94ae885b82a4c91ce9199aaf93d746fd05a6e"
+    },
+    "filp/whoops": {
+        "version": "2.18.7",
+        "installed_tree_sha256": "2809f0b09c72142f6a82c00497a3757b2771ae9b4bb29b46691d9cf19913e0c9"
+    },
+    "firebase/php-jwt": {
+        "version": "v7.2.1",
+        "installed_tree_sha256": "733cf78c7eb0e916598830f81e42c018f4de295fc59260851a35796baeba4092"
+    },
+    "fruitcake/php-cors": {
+        "version": "v1.4.0",
+        "installed_tree_sha256": "c936dd1684691e19b9786e5cea0320307c913bb737fa082a167d5af329267ace"
+    },
+    "graham-campbell/result-type": {
+        "version": "v1.2.0",
+        "installed_tree_sha256": "994c4a611c2b96c2a7abefa4ab6c29326b699a83dd7b4fcc732a8c6db2d04fb8"
+    },
+    "guzzlehttp/guzzle": {
+        "version": "8.3.0",
+        "installed_tree_sha256": "dd5feae7128c9987b1574e68c8496e2053051c688b30f2ac0aaf0749f83e1516"
+    },
+    "guzzlehttp/promises": {
+        "version": "3.1.0",
+        "installed_tree_sha256": "36ff7d5ab1a74fdd381e2782b31b76a0ade2d89bac3d1192cdbe578f90925801"
+    },
+    "guzzlehttp/psr7": {
+        "version": "3.2.0",
+        "installed_tree_sha256": "0cb908e1cb6fa1142c3fec0c2e58d98d9758026ceb25aaecf23cdeda088bb008"
+    },
+    "guzzlehttp/uri-template": {
+        "version": "v2.0.1",
+        "installed_tree_sha256": "6b3462ad277977a52906ff079e4eb1da28089171016708158bfbab73c4ff3b64"
+    },
+    "hamcrest/hamcrest-php": {
+        "version": "v3.0.0",
+        "installed_tree_sha256": "340a2f36fab0670815e98fa31465ae8040a0675d238a4d171d2dd62e329a2db0"
+    },
+    "iamcal/sql-parser": {
+        "version": "v0.7",
+        "installed_tree_sha256": "efbfe427874d2aa65dfb5b87c08aff9fcc642828bc20c75505eea1e7bb79bd7c"
+    },
+    "inertiajs/inertia-laravel": {
+        "version": "v3.5.2",
+        "installed_tree_sha256": "8884e985cf321996d14fc8dee0ec464555de8301241c1e0fe3a207a5a387947e"
+    },
+    "larastan/larastan": {
+        "version": "v3.13.2",
+        "installed_tree_sha256": "81af22a7e7829c682caa25ed725562f27a020dcf961e4b51465ada4d1b64df57"
+    },
+    "laravel/agent-detector": {
+        "version": "v2.0.5",
+        "installed_tree_sha256": "5c1a37d403307c8501e5f204b47e45999cffebb72609303f0972d986e5315a6d"
+    },
+    "laravel/chisel": {
+        "version": "v0.1.1",
+        "installed_tree_sha256": "74da37354663bca8528b1db2e335848a69d0e2520a078bf7a4f55ba4e8b83419"
+    },
+    "laravel/fortify": {
+        "version": "v1.41.0",
+        "installed_tree_sha256": "b8c40d9e1169d06bdd8504ded43df74a20466447f6c1dcedb0f1a315e894bdc8"
+    },
+    "laravel/framework": {
+        "version": "v13.44.1",
+        "installed_tree_sha256": "7ebead341f984e3518149f3caab38d20c90f74d50936e164a660a34300d787c2"
+    },
+    "laravel/pail": {
+        "version": "v1.2.7",
+        "installed_tree_sha256": "91937a76ab30ca850717d0a173f66b959823f127fe563b24470c78e90517b768"
+    },
+    "laravel/pao": {
+        "version": "v1.1.5",
+        "installed_tree_sha256": "779dc24d3227116053974e42170f06b6efb3ab3f1e398e823b9b02398d5d9d10"
+    },
+    "laravel/passkeys": {
+        "version": "v0.2.1",
+        "installed_tree_sha256": "c2d8d6c04dbae5467096c5484bf358488898d7156ed8da23967b4838fee01940"
+    },
+    "laravel/pint": {
+        "version": "v1.32.1",
+        "installed_tree_sha256": "15decbe8f7a942e63899046ed2f54edf7acfdc5285b4ecdb9be869114cc4bd26"
+    },
+    "laravel/prompts": {
+        "version": "v0.3.26",
+        "installed_tree_sha256": "936394afa3d5864c7fbf58af134032acb331aaca42447c54d2206538846db568"
+    },
+    "laravel/sail": {
+        "version": "v1.69.0",
+        "installed_tree_sha256": "ac9c80ba40fe36c632ff9beba567dab0e770e5cbad02f179be60e477df0aeb8b"
+    },
+    "laravel/serializable-closure": {
+        "version": "v2.1.0",
+        "installed_tree_sha256": "7aab47740e8087ec7dc388a1425b487ed362f77313aa3962bc8fbb1b69bfe47f"
+    },
+    "laravel/socialite": {
+        "version": "v5.31.0",
+        "installed_tree_sha256": "deda775d166284abe5dbcab151030b23bce4ac8b983522a1e8a39477cbe23eb5"
+    },
+    "laravel/tinker": {
+        "version": "v3.0.2",
+        "installed_tree_sha256": "87da31082e41ddb5facaadb9868eb147c7cc45311a21c2c14bfb5de8d529fdc1"
+    },
+    "laravel/wayfinder": {
+        "version": "v0.1.23",
+        "installed_tree_sha256": "2f30616c108342db61be36c8b22695197bc55ab61c82c5da90d2a6963b8761c4"
+    },
+    "league/commonmark": {
+        "version": "2.10.4",
+        "installed_tree_sha256": "a5e1b321f2d9687c2a34e20ac4b46d6c97c2777a7685d34cef3ce316a7a23e26"
+    },
+    "league/config": {
+        "version": "v1.2.0",
+        "installed_tree_sha256": "0b9dd334b192dbc964eb47b5a40e81f8b4dfc7aba02a9bab875cddcbe185ddd6"
+    },
+    "league/flysystem": {
+        "version": "3.36.0",
+        "installed_tree_sha256": "889e4240af6ca62cda9802fd5dc5886922bf8fd3161fca2969f595c50e3c1e4b"
+    },
+    "league/flysystem-local": {
+        "version": "3.35.3",
+        "installed_tree_sha256": "5e3a2e2987c25e9bc860a21eabd0556bff69e4a2f7eca3f455f86c5bfa085b8c"
+    },
+    "league/mime-type-detection": {
+        "version": "1.17.0",
+        "installed_tree_sha256": "b8388bba8e0dab51198d41ecddc4018d49a47c9741b34a3411a6785e126b1a42"
+    },
+    "league/oauth1-client": {
+        "version": "v1.12.0",
+        "installed_tree_sha256": "81ba690896d7c1c1f0feb5a5797f7bd6570e665699d1ecb2b4f4fd53916c2d3a"
+    },
+    "league/uri": {
+        "version": "7.9.0",
+        "installed_tree_sha256": "615d4dd3de891318acc140d6dcf277eef53b4d40911e2c70457046b8fd7e283e"
+    },
+    "league/uri-interfaces": {
+        "version": "7.9.0",
+        "installed_tree_sha256": "4a2fd8588f427c020720d291cbc22ea0ac56b1414b158cf52bcddbe48035b3f8"
+    },
+    "mockery/mockery": {
+        "version": "1.6.15",
+        "installed_tree_sha256": "0949fa12cfdf8c342446285d05935bf09e1bf6ac1e1df2c17654e467f0c19af8"
+    },
+    "monolog/monolog": {
+        "version": "3.12.1",
+        "installed_tree_sha256": "fd38d10c0bf1d603ddb713b007b332a477eadb6e80d613ba9e76e5fa5cb1e33d"
+    },
+    "myclabs/deep-copy": {
+        "version": "1.14.0",
+        "installed_tree_sha256": "1f7eeb82b0a1298607dda3eff20e900df9c8d08fd93bd11302196a9c825afc98"
+    },
+    "nesbot/carbon": {
+        "version": "3.15.0",
+        "installed_tree_sha256": "d93b784d4859c07f8c47e7bd58088e4b5b9dd7c627928da6f7e54a5966c947e1"
+    },
+    "nette/schema": {
+        "version": "v1.4.0",
+        "installed_tree_sha256": "03cd2fac417d073507fc4d4282cc81f32045e725ba9ba933ba19b0ad1281de44"
+    },
+    "nette/utils": {
+        "version": "v4.1.6",
+        "installed_tree_sha256": "30c8e344d055a6e7a36aa843267b8046a1663949fd44d6133449d7b21fa46243"
+    },
+    "nikic/php-parser": {
+        "version": "v5.9.0",
+        "installed_tree_sha256": "8b5f5caab6a88317562a67e3a283fbbb441f555193b648dcdc65a4eaa1e6a507"
+    },
+    "nunomaduro/collision": {
+        "version": "v8.9.5",
+        "installed_tree_sha256": "f041fafcc150e5f408b12c2b6434c5b40f26a513409fc7a9c08b79053ee8633d"
+    },
+    "nunomaduro/termwind": {
+        "version": "v2.4.0",
+        "installed_tree_sha256": "186c18105fc1d62dc6987fa5b8a2896a9d3e49a6f22b7401f8f20bd8f785c85d"
+    },
+    "paragonie/constant_time_encoding": {
+        "version": "v3.1.3",
+        "installed_tree_sha256": "1db2c9a53e82b7b3f2f6f505789d5c6dd05d24353a8dcb3bd47191d275a991af"
+    },
+    "phar-io/manifest": {
+        "version": "2.0.4",
+        "installed_tree_sha256": "a49e81920f5e72f8879267bdfbce39737c5424a935bccce4815f48993e2fa013"
+    },
+    "phar-io/version": {
+        "version": "3.2.1",
+        "installed_tree_sha256": "78cb9510190129a2edb3eeb658a71f471eaa5fb70d57823401f6b7412dd7e37a"
+    },
+    "phpdocumentor/reflection-common": {
+        "version": "2.2.1",
+        "installed_tree_sha256": "0128f64b4abd9e932be98e02a23e6eaf6bfa0a7c744dfb1d6d059909071d9d55"
+    },
+    "phpdocumentor/reflection-docblock": {
+        "version": "6.0.3",
+        "installed_tree_sha256": "8fcbf75ca3a3509f086fbcbf6913ef67119b3b69f09c5f4c8b304548a5b24ecc"
+    },
+    "phpdocumentor/type-resolver": {
+        "version": "2.1.0",
+        "installed_tree_sha256": "7520316a874c53f3d8104f64985e9e90bff8e5c68ebb5f19f4011084e5dbd88b"
+    },
+    "phpoption/phpoption": {
+        "version": "1.10.0",
+        "installed_tree_sha256": "d355d5e0abc77ff7cd0584a9423f7abaeca0709b07c90cbbed960a738124c376"
+    },
+    "phpseclib/phpseclib": {
+        "version": "4.0.3",
+        "installed_tree_sha256": "8929accd925bd10067c7e26f88a83ce0cea27f0be07901d60f211e1add2e3468"
+    },
+    "phpstan/phpdoc-parser": {
+        "version": "2.3.6",
+        "installed_tree_sha256": "22d195fc050a37f2a337444ce50c773e37c719342d82339de9372b250ddf35e2"
+    },
+    "phpstan/phpstan": {
+        "version": "2.3.1",
+        "installed_tree_sha256": "a6e411e6ce2d1ef2115ad8cb164061c653b77c9f6e0ee1e2e01442fccd4a1678"
+    },
+    "phpunit/php-code-coverage": {
+        "version": "12.5.8",
+        "installed_tree_sha256": "79c03c685400cb1620b6d63dc37b1d859c9070c5a53561ebec4206901a543ef8"
+    },
+    "phpunit/php-file-iterator": {
+        "version": "6.0.2",
+        "installed_tree_sha256": "d3c7ba9d09b2c1d67a0d31036657d8927c795f265e0b1b616ec58c9e857e8156"
+    },
+    "phpunit/php-invoker": {
+        "version": "6.0.0",
+        "installed_tree_sha256": "7b39cecf6a7822022149ce9ba86ec497c3b454ea2d2d1e367c5c3ceee12e9e20"
+    },
+    "phpunit/php-text-template": {
+        "version": "5.0.1",
+        "installed_tree_sha256": "81c24bc5e73c82a083c9e876a4d9ff5459933f3260c5333dbda5490805f88a94"
+    },
+    "phpunit/php-timer": {
+        "version": "8.0.0",
+        "installed_tree_sha256": "165c38cb7a9bf3ff4e8a108dd682726e8d9098ee07ec85c0aa7e77289ea36075"
+    },
+    "phpunit/phpunit": {
+        "version": "12.5.40",
+        "installed_tree_sha256": "0359487bbf972cd4bf76cbad96ce4eb5432dcd96acca56db8edf3268ef3ddfe6"
+    },
+    "pragmarx/google2fa": {
+        "version": "v9.1.0",
+        "installed_tree_sha256": "9e1ce5393352210ff2b856166217d544bf2bcc3776657a22cfafa2f6b5e17814"
+    },
+    "predis/predis": {
+        "version": "v3.7.0",
+        "installed_tree_sha256": "5517962a47721b8af5520aa4b99d42a9bb6e385f84ab5cfe83379143ba090ff3"
+    },
+    "psr/clock": {
+        "version": "1.0.0",
+        "installed_tree_sha256": "8abc0b0c134891bca85a5a3499c2858842244ea48387d376ff65064f3c3e1553"
+    },
+    "psr/container": {
+        "version": "2.0.2",
+        "installed_tree_sha256": "17ea6b52556aca20128f23d064a4e3104ce6f7c48abf6a990991dc9e34867c18"
+    },
+    "psr/event-dispatcher": {
+        "version": "1.0.0",
+        "installed_tree_sha256": "87f9bae48b435288b5a11bf47caea0c57891840de40b5dd72dff63dc547a9e78"
+    },
+    "psr/http-client": {
+        "version": "1.0.3",
+        "installed_tree_sha256": "91bc2e7d550ef1505a022cd8d73e64c4a2d63900022814542fb895af35c62618"
+    },
+    "psr/http-factory": {
+        "version": "1.1.0",
+        "installed_tree_sha256": "557ffdbf4333bef0d14649a92e366308edb050db7eb799c8b104e7cb6a9a965e"
+    },
+    "psr/http-message": {
+        "version": "2.0",
+        "installed_tree_sha256": "126f359b4c582832dd33f87e3e4df02d54932f67b53ccda9edf28863c06a6989"
+    },
+    "psr/log": {
+        "version": "3.0.2",
+        "installed_tree_sha256": "bb2431cecf7d5bfe450583fbd1a20dca2abe7bfdd03d9770eb3b4591d7381139"
+    },
+    "psr/simple-cache": {
+        "version": "3.0.0",
+        "installed_tree_sha256": "1e7330ac81707ec1c0af1e6bbc7c06e52c1b70fc8704a85984f690144dcfda96"
+    },
+    "psy/psysh": {
+        "version": "v0.12.24",
+        "installed_tree_sha256": "a99c07294a3a8b3a72a7dcb455e96e4abbe2bbc91b6ecff68608da9f393d3eec"
+    },
+    "ramsey/collection": {
+        "version": "2.1.1",
+        "installed_tree_sha256": "f6500237f0203b9b61572b23375b0d8ad7fa73c9f0442930e42572f001dca3ae"
+    },
+    "ramsey/uuid": {
+        "version": "4.9.4",
+        "installed_tree_sha256": "b5e37acb6eb04b6724d3ee915ba66140c133a89ad7d9b85293fc9be8ba1c92ca"
+    },
+    "sebastian/cli-parser": {
+        "version": "4.2.1",
+        "installed_tree_sha256": "f5068d6b43611d386f0b60d4df22020e02780a72d37e8ec15f52ebf75c67e49f"
+    },
+    "sebastian/comparator": {
+        "version": "7.1.8",
+        "installed_tree_sha256": "f42d3ba1c5d7baa64d13498d15bd018e1def5ff37709622c6fc12894f4e487f0"
+    },
+    "sebastian/complexity": {
+        "version": "5.0.0",
+        "installed_tree_sha256": "f4993401ab49aca87e8a1346728fb6879659827cd66875091509012c400fe195"
+    },
+    "sebastian/diff": {
+        "version": "7.0.1",
+        "installed_tree_sha256": "106565089ff2c2051f9602f88dec8c6b68bc474a708a208a14e172bf4fcf1b67"
+    },
+    "sebastian/environment": {
+        "version": "8.1.2",
+        "installed_tree_sha256": "9dd95642c5f84cf5ff633e69c1b2c069409613a2ad2f0cdfa91bfdc7698b0436"
+    },
+    "sebastian/exporter": {
+        "version": "7.0.3",
+        "installed_tree_sha256": "768ce063fad9959d4b8ba85c69bd428b8c3789f8852c398b7962a40c254f4606"
+    },
+    "sebastian/global-state": {
+        "version": "8.0.3",
+        "installed_tree_sha256": "79803d84c3f462ab962af5f119a32a29708ad8fa0bfb63e8f09c00f123a52091"
+    },
+    "sebastian/lines-of-code": {
+        "version": "4.0.1",
+        "installed_tree_sha256": "5854dfec9ace60a4687efd873253607f0493e3913a11fb7c7323f6ac950bbb80"
+    },
+    "sebastian/object-enumerator": {
+        "version": "7.0.0",
+        "installed_tree_sha256": "01cf5bf7813d6eefd339c37c7e4ca527eb7b4df3d1969f62c032bc024a097db6"
+    },
+    "sebastian/object-reflector": {
+        "version": "5.0.0",
+        "installed_tree_sha256": "5d1770f87e9d70730fda6d553293aee2b6f5c3454deafce768b9dd82e47988ce"
+    },
+    "sebastian/recursion-context": {
+        "version": "7.0.1",
+        "installed_tree_sha256": "9844e3e00079ca53fb8c7611244dcb78ab5c1a88ee43932de6ded6fc543ccd2c"
+    },
+    "sebastian/type": {
+        "version": "6.0.4",
+        "installed_tree_sha256": "9454cb1f701fa97ab5ea756bdf40ab2f648b0a76886ebe0a471ceb5a8af4feb4"
+    },
+    "sebastian/version": {
+        "version": "6.0.1",
+        "installed_tree_sha256": "70fe34e1fb91824660d5157d9e708b116cafba166760e6baeb9dc8f6b82c45ef"
+    },
+    "spomky-labs/cbor-php": {
+        "version": "3.4.2",
+        "installed_tree_sha256": "77ebac546b1319573085b78f6e7ffe821ec08f40e6a40696187d5355dc83f505"
+    },
+    "spomky-labs/pki-framework": {
+        "version": "1.6.3",
+        "installed_tree_sha256": "452dfb3cbf1485e63a4821843d1ffe53f826aace3a8eb460c1fe836fe3d25d6c"
+    },
+    "staabm/side-effects-detector": {
+        "version": "1.0.5",
+        "installed_tree_sha256": "3f5d0a66ce839e64cdcdea637b74c184cdba08b3ef9991cd2803eab37115a977"
+    },
+    "symfony/clock": {
+        "version": "v8.1.9",
+        "installed_tree_sha256": "3fe2677fcb648fd1bc187813fdae7e29ab4562fd2f564412dd9e00550949b003"
+    },
+    "symfony/console": {
+        "version": "v8.1.9",
+        "installed_tree_sha256": "c75f1baf5c4cb15c4fa57e8e770171b49aea8f54874a3a2e7ef1a82fdc4db4f3"
+    },
+    "symfony/css-selector": {
+        "version": "v8.1.6",
+        "installed_tree_sha256": "61df57cf302d494956b62a53444ce09a7f8b5cfd21febb2af5557188e8f8785f"
+    },
+    "symfony/deprecation-contracts": {
+        "version": "v3.7.1",
+        "installed_tree_sha256": "78347b07270162b50f9692453c4a7971b8c00d530dfc13d78a1baa658de1b04c"
+    },
+    "symfony/error-handler": {
+        "version": "v8.1.8",
+        "installed_tree_sha256": "66d4a4f273f71109a64a54e8bd0a38ae9396de74101bfa5b4a30e4c4fe66a942"
+    },
+    "symfony/event-dispatcher": {
+        "version": "v8.1.5",
+        "installed_tree_sha256": "a7bc761c7165e6061343ede361996f1379a580920cfbec8b9de086946b71af50"
+    },
+    "symfony/event-dispatcher-contracts": {
+        "version": "v3.7.1",
+        "installed_tree_sha256": "2959537224de235a9e3c17ea1a9c3845944afbe529e859417cabda1a970bbf11"
+    },
+    "symfony/finder": {
+        "version": "v8.1.8",
+        "installed_tree_sha256": "931823c3b087cd5823ddfea3937d2e413fa7321a49384d626341852991d29472"
+    },
+    "symfony/http-foundation": {
+        "version": "v8.1.12",
+        "installed_tree_sha256": "a5ac80c52c924a946480f6fd4d79a950ba30aba98383a6fa72e73839ed07b7bd"
+    },
+    "symfony/http-kernel": {
+        "version": "v8.1.12",
+        "installed_tree_sha256": "8c0938d25e4fb5968d15d293e8ccc7297c1c92e240125cd9c75a5d76200e4b06"
+    },
+    "symfony/mailer": {
+        "version": "v8.1.12",
+        "installed_tree_sha256": "abe8232e527fd15015d097668caeb6470e7a3d2922db0700189ad4184031d12e"
+    },
+    "symfony/mime": {
+        "version": "v8.1.10",
+        "installed_tree_sha256": "21d1efc9af2ca4094b3af7e3ab1fcf2e9f8ef4025b6f9957762292d9d898a6c4"
+    },
+    "symfony/polyfill-ctype": {
+        "version": "v1.37.0",
+        "installed_tree_sha256": "72d7d0bf0d9fe6163c2172f72dcc5af9f2120b982be54a493df3151455c10ec8"
+    },
+    "symfony/polyfill-intl-grapheme": {
+        "version": "v1.43.0",
+        "installed_tree_sha256": "f38093fe74aa209e5e94d8b4547b3941a6d49b5a2a05cdcba3f937db80f8b2a9"
+    },
+    "symfony/polyfill-intl-idn": {
+        "version": "v1.43.0",
+        "installed_tree_sha256": "35f64f01f2793f955a9c8e11e1c684c8fd5ca95f21cde041235df160eab55c08"
+    },
+    "symfony/polyfill-intl-normalizer": {
+        "version": "v1.43.0",
+        "installed_tree_sha256": "404a46dffe2f05a09446430dbcb25407a43eadffb44aae19d8327eacd807eac8"
+    },
+    "symfony/polyfill-mbstring": {
+        "version": "v1.43.0",
+        "installed_tree_sha256": "99cb4167284468dac5a4ec83fb9047d04aaa4c8292f7361a37c6f1d39bdda907"
+    },
+    "symfony/polyfill-php80": {
+        "version": "v1.43.0",
+        "installed_tree_sha256": "a6c39c3093efa3cb828db11bf25df5cf96c9a5cde038f34a003e2bb33f2b21ac"
+    },
+    "symfony/polyfill-php81": {
+        "version": "v1.38.1",
+        "installed_tree_sha256": "2615f406690848df651b5bf2f89a00089930622c9d42abbc095136e7f09f9abf"
+    },
+    "symfony/polyfill-php82": {
+        "version": "v1.43.0",
+        "installed_tree_sha256": "a237f3e7d3df26a53f486306a7e41038e55c171ee977c8808928570451985938"
+    },
+    "symfony/polyfill-php84": {
+        "version": "v1.43.0",
+        "installed_tree_sha256": "25935266a97f34dbcfba790b8adfc06fcf03a1e7e4895b7ec478aeee823a10e4"
+    },
+    "symfony/polyfill-php85": {
+        "version": "v1.43.0",
+        "installed_tree_sha256": "c56ac13cfb473f87b4189ac5111f642838703bfc5a2476ce0648bdd0682ae29c"
+    },
+    "symfony/polyfill-php86": {
+        "version": "v1.43.0",
+        "installed_tree_sha256": "0d0ff991e29139ab3638254bc9c9e7ffffb6c8b0e8c48290375559b8ee5d72a6"
+    },
+    "symfony/polyfill-time": {
+        "version": "v1.42.0",
+        "installed_tree_sha256": "329dcc21a9d008ad0537378b03c7f5e70a91e12da7a333171f76e35a6a61391c"
+    },
+    "symfony/polyfill-uuid": {
+        "version": "v1.43.0",
+        "installed_tree_sha256": "9349fbfebf9408d62c696eede860dd25007cedab63c3b2b61bc3bdcdcc57cd2d"
+    },
+    "symfony/process": {
+        "version": "v8.1.9",
+        "installed_tree_sha256": "81fad33d89b8ee75d8a3505af90336d4d610ab9877b64431b201ca0c6a68e8f6"
+    },
+    "symfony/property-access": {
+        "version": "v8.1.4",
+        "installed_tree_sha256": "c43c5a00f865f227bb548e861f4a8fc2714559a5bd3111ba1d478f27cf25f4f6"
+    },
+    "symfony/property-info": {
+        "version": "v8.1.8",
+        "installed_tree_sha256": "66a64b4e9325f6f7dd63bc546ec5460ac3d12929492a8cc80811b0d6e642b116"
+    },
+    "symfony/routing": {
+        "version": "v8.1.12",
+        "installed_tree_sha256": "3102d7be10e995dc2049237c36b3c31509f841b6e9b7e89c2a1da2535723052d"
+    },
+    "symfony/serializer": {
+        "version": "v8.1.12",
+        "installed_tree_sha256": "5ab38dc60032b939ddda8d35885bc523a403cd133ac7bb482a0d8e7e183c37f7"
+    },
+    "symfony/service-contracts": {
+        "version": "v3.7.3",
+        "installed_tree_sha256": "b4a8b69173e97de7c287e2c5a89e66b48da7d2128bc7f549ae3d64f9414b482a"
+    },
+    "symfony/string": {
+        "version": "v8.1.9",
+        "installed_tree_sha256": "99123b0b3b5347cb887dba2c9e249cdf21b2da1fcf7ffbad3f8d04169299d3fa"
+    },
+    "symfony/translation": {
+        "version": "v8.1.5",
+        "installed_tree_sha256": "473d398e205424eb56be9014a87c674e4ce461010d1b14334ee7618fd0378f8f"
+    },
+    "symfony/translation-contracts": {
+        "version": "v3.7.1",
+        "installed_tree_sha256": "8fbaafeabec504e821a11f07596fbe473e4a3287d3ab29b7b254f15f548f42de"
+    },
+    "symfony/type-info": {
+        "version": "v8.1.8",
+        "installed_tree_sha256": "95a889465be06f3bb9eb06aa47907fe1f9427ef07c79f29499f3bfaa64ddf381"
+    },
+    "symfony/uid": {
+        "version": "v8.1.9",
+        "installed_tree_sha256": "d9e7305b42751824dfbe80400f20bb1dec287ac2d2a036bb414c94014fbe01be"
+    },
+    "symfony/var-dumper": {
+        "version": "v8.1.9",
+        "installed_tree_sha256": "1fe930238bcf6885b5c302351aa9a8ece5661dd3a0db9c5f7967c428c5412cf2"
+    },
+    "symfony/yaml": {
+        "version": "v8.1.11",
+        "installed_tree_sha256": "168bc9e53cbe2baf6825b35e163aab7737dda59aec4b81bdcc9a373c40481e3a"
+    },
+    "theseer/tokenizer": {
+        "version": "2.0.1",
+        "installed_tree_sha256": "313d20294f101c28e13ded40620f274e52f7ce6dcdc6a98e6070d3b216aed6e4"
+    },
+    "tijsverkoyen/css-to-inline-styles": {
+        "version": "v2.4.0",
+        "installed_tree_sha256": "bdb97bb71e1185ea9a530fac420324fd8c209c2de2d72d9a3bcafdb3f82288bd"
+    },
+    "vlucas/phpdotenv": {
+        "version": "v5.7.0",
+        "installed_tree_sha256": "9f5a830ad12f77e52402555cce092f23d3186e976375ea000be151f79b0980c9"
+    },
+    "voku/portable-ascii": {
+        "version": "2.1.1",
+        "installed_tree_sha256": "b7d8d98758739e63058a0ccd1ce9ead117c28a3e21abddbced29d4360477fea5"
+    },
+    "web-auth/cose-lib": {
+        "version": "4.8.2",
+        "installed_tree_sha256": "d5a00166ccb86e35254d78230cd9abf7e8d5e6563c2d0e1b70a1ee27409f4989"
+    },
+    "web-auth/webauthn-lib": {
+        "version": "5.3.13",
+        "installed_tree_sha256": "703cd4648aa8bd60b3106064730e86b5cc2749ded0bf7ef9d657b2a1c9e43d10"
+    },
+    "webmozart/assert": {
+        "version": "2.5.0",
+        "installed_tree_sha256": "cfa53b955dcc51dafacc41429b38115bb510c8af2d14273ee7421390c63ff23d"
+    }
+}

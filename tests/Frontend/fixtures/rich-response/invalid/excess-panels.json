@@ -1,0 +1,22 @@
+{
+    "schema": "aiblue.rich/1",
+    "type": "columns",
+    "panels": [
+        {
+            "title": "Column",
+            "body": "Text"
+        },
+        {
+            "title": "Column",
+            "body": "Text"
+        },
+        {
+            "title": "Column",
+            "body": "Text"
+        },
+        {
+            "title": "Column",
+            "body": "Text"
+        }
+    ]
+}

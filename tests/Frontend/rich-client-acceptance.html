@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Local Rich client acceptance</title>
+        <style>
+            body {
+                font: 16px system-ui;
+                max-width: 64rem;
+                margin: 2rem auto;
+                padding: 1rem;
+            }
+            section {
+                border: 1px solid #888;
+                padding: 1rem;
+                margin: 1rem 0;
+            }
+            button {
+                min-height: 44px;
+                padding: 0.5rem 1rem;
+            }
+            pre {
+                white-space: pre-wrap;
+                overflow-wrap: anywhere;
+            }
+        </style>
+    </head>
+    <body>
+        <main id="rich-client-acceptance">
+            Preparing local synthetic fixture.
+        </main>
+        <script
+            type="module"
+            src="/tests/Frontend/rich-client-acceptance.tsx"
+        ></script>
+    </body>
+</html>

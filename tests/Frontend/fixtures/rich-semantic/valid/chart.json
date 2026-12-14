@@ -1,0 +1,18 @@
+{
+    "schema": "aiblue.rich/1",
+    "type": "chart",
+    "title": "Illustrative validation",
+    "kind": "bar",
+    "labels": ["Passed", "Pending", "Failed"],
+    "series": [
+        {
+            "label": "Results",
+            "values": [90, 40, 15],
+            "semantic": "info",
+            "point_semantics": ["success", "pending", "danger"]
+        }
+    ],
+    "x_label": "Scenario",
+    "y_label": "Results",
+    "unit": "items"
+}

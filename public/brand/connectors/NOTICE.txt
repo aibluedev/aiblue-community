@@ -1,0 +1,25 @@
+Third-party connector marks — retained provider rights
+
+Google Drive, Google Calendar and Gmail are trademarks of Google LLC. Use of this trademark is subject to Google Permissions and the Google Drive API branding terms.
+https://developers.google.com/workspace/drive/api/guides/branding
+
+Google Calendar product icon: https://knowledge.workspace.google.com/static/images/icons/product/calendar.svg
+Usage: https://partnermarketinghub.withgoogle.com/brands/google/use-cases/product-co-branding/
+
+GitHub and the Invertocat logo are trademarks of GitHub, Inc. Official black/white marks identify the GitHub integration, subject to GitHub's permitted-use guidelines.
+https://brand.github.com/foundations/logo
+
+Notion and the Notion logo are trademarks of Notion Labs, Inc., and are used here with permission.
+https://notion.notion.site/Notion-Trademark-Usage-Guidelines-9826313c686a4f6e9d8a48347162714b
+
+Slack and the Slack logo are trademarks of Slack Technologies, LLC, a Salesforce company. Original artwork is retained subject to Slack's published brand guidelines.
+https://slack.com/media-kit
+https://brandfolder.com/slack/logos
+
+These marks are not aiBlue artwork and are not licensed under aiBlue Community's Apache-2.0 license. All provider trademark/copyright rights remain with their owners. Their presence identifies services, including clearly marked planned integrations; it does not establish availability, affiliation, sponsorship, certification or endorsement. aiBlue is not maintained or controlled by these providers.
+
+Original resource URLs, retrieved-file hashes, theme/clear-space choices and acquisition limits: docs/provenance/connector-brand-assets.json in the source distribution. No runtime hotlinking or icon-library dependency is used.
+
+Gmail product icon (unchanged provider artwork): https://www.gstatic.com/marketing-cms/assets/images/60/db/3a25579a4b0d87c2a1bfa95c609d/gmail.webp=s80-fcrop64=1,00000000ffffffff-rw
+Official resource: https://about.google/brand-resource-center/products-and-services/
+Usage: https://partnermarketinghub.withgoogle.com/brands/google/use-cases/product-co-branding/

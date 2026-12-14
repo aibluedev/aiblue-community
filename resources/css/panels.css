@@ -1,0 +1,82 @@
+/* Overlay hit targets do not consume the content's bounded width. */
+.panel-resize-control {
+    position: absolute;
+    inset-block: 0;
+    z-index: 30;
+    width: 0;
+}
+.panel-resize-control[data-edge='start'] {
+    inset-inline-end: 0;
+}
+.panel-resize-control[data-edge='end'] {
+    inset-inline-start: 0;
+}
+.panel-resize-handle {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: -6px;
+    width: 12px;
+    touch-action: none;
+    cursor: col-resize;
+    outline: none;
+}
+.panel-resize-handle::after {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 5px;
+    width: 2px;
+    background: transparent;
+}
+.panel-resize-handle:hover::after,
+.panel-resize-handle:focus-visible::after,
+.panel-resize-control[data-dragging] .panel-resize-handle::after {
+    background: var(--ring);
+}
+.panel-resize-handle:focus-visible {
+    outline: var(--focus-width) solid var(--ring);
+    outline-offset: -2px;
+}
+.panel-resize-reset {
+    position: absolute;
+    top: 4.5rem;
+    inset-inline-start: -14px;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-control);
+    background: var(--popover);
+    color: var(--popover-foreground);
+    opacity: 0;
+    pointer-events: none;
+}
+.panel-resize-control:hover .panel-resize-reset,
+.panel-resize-control:focus-within .panel-resize-reset {
+    opacity: 1;
+    pointer-events: auto;
+}
+.panel-resize-reset:focus-visible {
+    outline: var(--focus-width) solid var(--ring);
+    outline-offset: 2px;
+}
+[data-panel-dragging='true'] [data-slot='sidebar'] > div {
+    transition: none;
+}
+.canvas-dock {
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+}
+.canvas-dock[data-split='true'] {
+    width: var(--canvas-width);
+    flex-shrink: 0;
+    border-inline-start: 1px solid var(--border);
+}
+.canvas-dock[data-split='false'] > [role='dialog'] {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: var(--background);
+}

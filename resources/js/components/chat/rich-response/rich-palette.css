@@ -1,0 +1,29 @@
+/* Chat Rich only. Fixed sRGB paints; no model-provided CSS. */
+[data-rich-kind] {
+    --rich-paint-success: #047857;
+    --rich-paint-danger: #b91c1c;
+    --rich-paint-warning: #92400e;
+    --rich-paint-pending: #92400e;
+    --rich-paint-info: #1d4ed8;
+    --rich-paint-neutral: #475569;
+    --rich-category-1: #1d4ed8;
+    --rich-category-2: #6d28d9;
+    --rich-category-3: #0e7490;
+    --rich-category-4: #a21caf;
+    --rich-category-5: #0369a1;
+    --rich-category-6: #4338ca;
+}
+.dark [data-rich-kind] {
+    --rich-paint-success: #34d399;
+    --rich-paint-danger: #f87171;
+    --rich-paint-warning: #fbbf24;
+    --rich-paint-pending: #fbbf24;
+    --rich-paint-info: #60a5fa;
+    --rich-paint-neutral: #94a3b8;
+    --rich-category-1: #60a5fa;
+    --rich-category-2: #a78bfa;
+    --rich-category-3: #22d3ee;
+    --rich-category-4: #e879f9;
+    --rich-category-5: #38bdf8;
+    --rich-category-6: #818cf8;
+}

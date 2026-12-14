@@ -1,0 +1,8 @@
+{
+    "schema": "aiblue.rich/1",
+    "type": "table",
+    "title": "Illustrative coverage",
+    "headers": ["Scenario", "Count", "Note"],
+    "rows": [["Two", "cells"]],
+    "caption": "Numbers are fixture inputs, not production metrics."
+}

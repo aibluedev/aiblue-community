@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "providers": {
+    "openai": {
+      "implementation": "responses-http",
+      "capabilities": [
+        "text",
+        "stream",
+        "native-web-search",
+        "function-tools"
+      ],
+      "availability": "owner-verified-model-catalog"
+    },
+    "anthropic": {
+      "implementation": "messages-http",
+      "api_version": "2026-10-21",
+      "capabilities": [
+        "text",
+        "stream",
+        "native-web-search",
+        "function-tools"
+      ],
+      "availability": "owner-verified-model-catalog",
+      "search_tool": "web_search_20250305"
+    },
+    "gemini": {
+      "implementation": "generate-content-http",
+      "capabilities": [
+        "text",
+        "stream",
+        "google-search",
+        "function-tools"
+      ],
+      "availability": "owner-verified-model-catalog",
+      "limitations": [
+        "native-search-and-project-functions-not-combined",
+        "grounding-presentation-transient-10-minutes",
+        "google-grounded-history-cannot-switch-providers"
+      ]
+    },
+    "xai": {
+      "implementation": "official-responses-rest",
+      "api_version": "v1",
+      "capabilities": [
+        "text",
+        "stream",
+        "function-tools",
+        "explicit-native-web-search"
+      ],
+      "availability": "owner-discovered-reviewed-exact-models",
+      "reviewed_models": [
+        "grok-4.7",
+        "grok-4.6",
+        "grok-4.5"
+      ],
+      "native_search_reviewed_models": [
+        "grok-4.7"
+      ],
+      "unavailable": [
+        "x-search",
+        "code-execution",
+        "mcp",
+        "external-tools"
+      ],
+      "native_turn_limit": 2
+    }
+  },
+  "skills": {
+    "schema_version": 1,
+    "execution": "declarative-approved-instructions-and-text",
+    "executable": false
+  },
+  "search": {
+    "implemented": [
+      "openai-native-web-search",
+      "anthropic-native-web-search",
+      "gemini-google-search",
+      "xai-native-web-search"
+    ],
+    "future_adapters": [
+      "external-broker"
+    ],
+    "application_tool": "project_context"
+  },
+  "connectors": {
+    "schema_version": 1,
+    "implemented": [],
+    "planned": [
+      "google-drive-read-only"
+    ],
+    "authorization": "separate-scoped-consent-not-sign-in"
+  },
+  "identity": {
+    "implemented": [
+      "invitation-password-mfa",
+      "google-oidc-code-pkce-explicit-link",
+      "github-oauth-code-pkce-explicit-link"
+    ],
+    "planned": [],
+    "linking": "authenticated-explicit-link-never-email-match-only",
+    "live_acceptance": "pending-owner-provider-registration-consent-and-fresh-login",
+    "contract": "docs/29-M2B-USER-AUTHENTICATION.md"
+  },
+  "branding": {
+    "implemented": [
+      "private-project-title",
+      "approved-chat-book-assets",
+      "neutral-blue-accent"
+    ],
+    "planned": [
+      "public-white-label",
+      "verified-custom-domain",
+      "registered-oauth-brand"
+    ]
+  },
+  "domains": {
+    "activation": "requires-hostname-verification-tls-and-exact-tenant-product-mapping",
+    "implemented": false
+  },
+  "entitlements": {
+    "implemented": [
+      "unpaid-local",
+      "private-project-core-evaluation-30-days"
+    ],
+    "paid_marketplace": false
+  },
+  "private_runtime": {
+    "optional": true,
+    "storage": "external-read-only-data-package",
+    "distribution_in_community": false,
+    "runtime_compilation": "verbatim-deterministic",
+    "production_authorized": false,
+    "signature_verified": false
+  },
+  "native_documents": {
+    "schema_version": 1,
+    "edition": "community",
+    "storage": "private-framework-disk",
+    "editable_format": "markdown-utf8",
+    "original_uploads": "read-only-pdf-txt-markdown",
+    "versions": "immutable-idempotent-optimistic-lock",
+    "scopes": [
+      "private-canvas-draft",
+      "shared-project-document",
+      "explicit-conversation-revision-copy",
+      "explicit-admin-knowledge-publication"
+    ],
+    "deletion": "trash-and-restore-no-purge",
+    "external_storage_required": false
+  },
+  "reasoning": {
+    "registry_version": "2026-10-25.1",
+    "implementation": "exact-provider-model-api-allowlist",
+    "default": "parameter-omission",
+    "preferences": "actor-project-provider-model-forced-rls",
+    "effective_setting": "immutable-run-snapshot",
+    "private_thinking_exposed": false,
+    "native_continuation": "adapter-private-in-run-no-cross-provider-opaque-state",
+    "contract": "docs/18-CONTEXT-INSTRUCTIONS-AND-PROVIDERS.md"
+  },
+  "conversations": {
+    "owner_management": [
+      "pin",
+      "rename",
+      "confirmed-trash",
+      "restore"
+    ],
+    "pins": "actor-private-forced-rls",
+    "trash": "retained-data-permanent-execution-epoch",
+    "independent_documents_preserved": true,
+    "listing": "server-project-and-owner-scoped-search-counts-pins-pagination-trash",
+    "all_chats": "explicit-workspace-view-owner-only-no-permission-expansion",
+    "new_chat": "active-project-create-original-project-preserved",
+    "stale_results": "abort-plus-generation-and-scope-check",
+    "contract": "docs/21-CONVERSATION-NAVIGATION.md"
+  }
+}

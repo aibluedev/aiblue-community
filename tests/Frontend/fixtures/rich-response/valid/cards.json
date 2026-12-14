@@ -1,0 +1,19 @@
+{
+    "schema": "aiblue.rich/1",
+    "type": "cards",
+    "title": "Two edition targets",
+    "items": [
+        {
+            "label": "Community",
+            "value": "Native renderer",
+            "description": "Shared behavior; local operation.",
+            "icon": "code"
+        },
+        {
+            "label": "Full",
+            "value": "Native renderer",
+            "description": "Same presentation contract.",
+            "icon": "check"
+        }
+    ]
+}

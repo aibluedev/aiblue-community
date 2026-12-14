@@ -1,0 +1,22 @@
+{
+    "schema": "aiblue.performance.controlled-presentation-source.v1",
+    "edition": "community",
+    "source_revision": "59b6c54e2dd0209bfd316eb8bc2c747e3e9b1e2a",
+    "classification": "local_development_fixture",
+    "product_subjects": {
+        "resources/js/ai/streamed-markdown.tsx": "4e777164fb9d2ac72feae83847159e21b846cc85352aede860f20ccbf81a04e8",
+        "resources/js/ai/stream-presentation.ts": "4c177461d7287e5c35ca6073b80a18490affaafa2bb052770181d8c715fb237e",
+        "resources/js/ai/markdown.tsx": "1c6518c6a15ae76278b9003dc7dcca746bd27fcc14d0bb123e8ad75da20228f4",
+        "resources/js/hooks/use-chat-typography.ts": "264cadee4aad1548068e22a5b0d6556acbcb42cadd1d455d9c5d2e46d2dd1f7a",
+        "resources/js/platform/ui-localization.tsx": "10ef194aadd4f71f4b8b46dc89aed02b03f06c6dd0290ce7c9abed700a74ecba",
+        "package-lock.json": "2def7111b323938773f14188276e0d43c7945d9dc5327c796c43254785d5be2d"
+    },
+    "fixture_subjects": {
+        "tests/Frontend/presentation-measurement.ts": "99ae55cae008c43427057d30468906d9cf0613f6d09870a90c7cba9270a85bff",
+        "tests/Frontend/presentation-measurement.test.mjs": "2eb51f22e3aa03ec15783fdd6adc1dfb339a321f3018a5ae00b0e35bdb5fab12",
+        "tests/Frontend/performance-presentation-acceptance.tsx": "1e9578c4dba5f89e32bfa487e2e26ad319105826ff9ccee76d198c20f97650c5",
+        "tests/Frontend/performance-presentation-acceptance.html": "dccd1902e2ebc16edc7b1875a21d28b9650361e34fd4ed0531310ed146247207"
+    },
+    "no_provider_calls": true,
+    "no_authenticated_transaction": true
+}

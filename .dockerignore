@@ -1,0 +1,27 @@
+.git
+.artifacts
+**/__pycache__
+.env*
+node_modules
+vendor
+storage
+bootstrap/cache/*.php
+
+# Community artifacts never inherit private Core data, proofs or local package trees.
+**/runtime-candidate.md
+**/pilot-authorization.json
+**/private-packages
+**/core-licenses
+**/license-proofs
+**/core-private
+
+# Private owner evaluation authorization is an external runtime input.
+**/pilot-evaluation-authorization.json
+**/owner-evaluation-authorization.json
+
+# Generated browser-installation secrets are never source or build inputs.
+**/.aiblue-install/
+**/.aiblue-install.pending-*/
+
+# Scoped commercial images need an explicit separate build context.
+commercial/

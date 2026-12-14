@@ -1,0 +1,4 @@
+{
+    ".env already exists; left unchanged": ".env já existe; preservado sem alterações",
+    "Created .env with local-only secrets": ".env criado com segredos somente locais"
+}

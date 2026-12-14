@@ -1,0 +1,112 @@
+{
+    "ar": {
+        "locale": "ar",
+        "native_name": "العربية",
+        "direction": "rtl",
+        "fallback": "en",
+        "enabled": false,
+        "review_status": "linguistic_review_pending",
+        "provided": 75,
+        "total": 3618,
+        "sha256": "d4e920e352ce686736b0769968e39afa6083b1533d44f04df1a12e8c59e5f80d"
+    },
+    "de": {
+        "locale": "de",
+        "native_name": "Deutsch",
+        "direction": "ltr",
+        "fallback": "en",
+        "enabled": false,
+        "review_status": "linguistic_review_pending",
+        "provided": 50,
+        "total": 3618,
+        "sha256": "4e2e55a2e5498793f6b89404913a2ea0e59a92c91a14a710ecf59a38761a8df6"
+    },
+    "en": {
+        "locale": "en",
+        "native_name": "English",
+        "direction": "ltr",
+        "fallback": null,
+        "enabled": true,
+        "review_status": "source",
+        "provided": 3618,
+        "total": 3618,
+        "sha256": "64a2f20adc4bf0978d329eaa418ca3ae5553f2c77a2937a9f8999c5882c46c0d"
+    },
+    "es": {
+        "locale": "es",
+        "native_name": "Español",
+        "direction": "ltr",
+        "fallback": "en",
+        "enabled": false,
+        "review_status": "linguistic_review_pending",
+        "provided": 3618,
+        "total": 3618,
+        "sha256": "d0c3ef7b9c1bd1eccbfb3c02a732b90cf70fb12fe4f271f58e2d38d58bb161e4"
+    },
+    "fr": {
+        "locale": "fr",
+        "native_name": "Français",
+        "direction": "ltr",
+        "fallback": "en",
+        "enabled": false,
+        "review_status": "linguistic_review_pending",
+        "provided": 50,
+        "total": 3618,
+        "sha256": "2e0bc3a263be3d682c7223da7cac078b4f2a61945917be4892f8eddac1d3b2b6"
+    },
+    "hi": {
+        "locale": "hi",
+        "native_name": "हिन्दी",
+        "direction": "ltr",
+        "fallback": "en",
+        "enabled": false,
+        "review_status": "linguistic_review_pending",
+        "provided": 50,
+        "total": 3618,
+        "sha256": "c0c3d6e854f2e57510d07efa3f34e0c97c25a5f1b930c3f39702a00e5dcb56cd"
+    },
+    "it": {
+        "locale": "it",
+        "native_name": "Italiano",
+        "direction": "ltr",
+        "fallback": "en",
+        "enabled": false,
+        "review_status": "linguistic_review_pending",
+        "provided": 50,
+        "total": 3618,
+        "sha256": "44de568b3801ea66895913a24629fab9714e5cd6e9ed0ba519f60af2daea19de"
+    },
+    "pt_BR": {
+        "locale": "pt_BR",
+        "native_name": "Português (Brasil)",
+        "direction": "ltr",
+        "fallback": "en",
+        "enabled": true,
+        "review_status": "linguistic_review_pending",
+        "provided": 3618,
+        "total": 3618,
+        "sha256": "391a8193b0d7e3a0be08894b258ee3a5ca27406fd0f04f8a8770b633a21677d9"
+    },
+    "ru": {
+        "locale": "ru",
+        "native_name": "Русский",
+        "direction": "ltr",
+        "fallback": "en",
+        "enabled": false,
+        "review_status": "linguistic_review_pending",
+        "provided": 50,
+        "total": 3618,
+        "sha256": "b5adc9d9a64449b5f607a44b9f014b3a820e685ff106566ca194cce812e052f9"
+    },
+    "zh_CN": {
+        "locale": "zh_CN",
+        "native_name": "简体中文",
+        "direction": "ltr",
+        "fallback": "en",
+        "enabled": false,
+        "review_status": "linguistic_review_pending",
+        "provided": 50,
+        "total": 3618,
+        "sha256": "524ffdb5c3a460e48dc06105277b983d8c24af36e87fe6a740dafe5346fc3d30"
+    }
+}

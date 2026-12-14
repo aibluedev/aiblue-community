@@ -1,0 +1,15 @@
+aiBlue Community
+Copyright © 2026 Wilson de Carvalho Monteiro.
+
+aiBlue Community identifies the product, not a separate legal entity.
+Original Community application code and original public integration contracts
+are licensed under the Apache License, Version 2.0. See LICENSE and
+docs/licensing/SCOPE.md for the covered paths and third-party exceptions.
+
+Third-party work retains its own copyright and license. No attribution above
+claims ownership of that work. Preserve docs/provenance/NOTICE.md,
+public/third-party-notices.txt and the bundled dependency licenses.
+
+The proprietary aiBlue Core cognitive package and separately licensed commercial
+extensions are excluded. Trademark rights remain separate. No Core entitlement,
+commercial extension rights, certification or hosted service is granted here.

@@ -1,0 +1,289 @@
+{
+    "classification": "maintainer source audit, not linguistic acceptance",
+    "source_entries": 2496,
+    "pt_entries": 2496,
+    "translation_conflicts": [
+        {
+            "key": "navigation.password",
+            "source": "Password (at least 12 characters)",
+            "resolution": "Separate compatibility variant; original paired wording preserved"
+        },
+        {
+            "key": "text.expired.424a2551d356",
+            "source": "Expired",
+            "resolution": "Separate compatibility variant; original paired wording preserved"
+        },
+        {
+            "key": "text.expired.424a2551d356",
+            "source": "Expired",
+            "resolution": "Separate compatibility variant; original paired wording preserved"
+        },
+        {
+            "key": "text.response.language.99cdda6b204f",
+            "source": "Response language",
+            "resolution": "Separate compatibility variant; original paired wording preserved"
+        },
+        {
+            "key": "text.restricted.a00571bcb257",
+            "source": "Restricted",
+            "resolution": "Separate compatibility variant; original paired wording preserved"
+        },
+        {
+            "key": "text.segment.29ee089cceca",
+            "source": "Segment",
+            "resolution": "Separate compatibility variant; original paired wording preserved"
+        },
+        {
+            "key": "text.disabled.75081b593d15",
+            "source": "Disabled",
+            "resolution": "Separate compatibility variant; original paired wording preserved"
+        },
+        {
+            "key": "text.move.to.trash.b250a454877d",
+            "source": "Move to trash",
+            "resolution": "Separate compatibility variant; original paired wording preserved"
+        },
+        {
+            "key": "text.search.49c266baaaa7",
+            "source": "Search",
+            "resolution": "Separate compatibility variant; original paired wording preserved"
+        },
+        {
+            "key": "text.stop.generating.f6a74a2716d9",
+            "source": "Stop generating",
+            "resolution": "Separate compatibility variant; original paired wording preserved"
+        },
+        {
+            "key": "text.stop.generating.f6a74a2716d9",
+            "source": "Stop generating",
+            "resolution": "Separate compatibility variant; original paired wording preserved"
+        },
+        {
+            "key": "text.enabled.92c1cdfdf4cb",
+            "source": "Enabled",
+            "resolution": "Separate compatibility variant; original paired wording preserved"
+        },
+        {
+            "key": "text.missing.6be36ca49ee8",
+            "source": "Missing",
+            "resolution": "Separate compatibility variant; original paired wording preserved"
+        },
+        {
+            "key": "text.obsolete.a97fc8713fcd",
+            "source": "Obsolete",
+            "resolution": "Separate compatibility variant; original paired wording preserved"
+        },
+        {
+            "key": "text.provided.96cbb6a39660",
+            "source": "Provided",
+            "resolution": "Separate compatibility variant; original paired wording preserved"
+        },
+        {
+            "key": "text.search.49c266baaaa7",
+            "source": "Search",
+            "resolution": "Separate compatibility variant; original paired wording preserved"
+        },
+        {
+            "key": "text.expires.f6725f3af08a",
+            "source": "Expires",
+            "resolution": "Separate compatibility variant; original paired wording preserved"
+        }
+    ],
+    "unwrapped_jsx": [
+        {
+            "file": "resources/js/ai/chat-preferences.tsx",
+            "line": 145,
+            "text": "Skills"
+        },
+        {
+            "file": "resources/js/ai/chat-preferences.tsx",
+            "line": 165,
+            "text": "Canvas"
+        },
+        {
+            "file": "resources/js/ai/context-diagnostics.tsx",
+            "line": 686,
+            "text": "Core"
+        },
+        {
+            "file": "resources/js/ai/context-diagnostics.tsx",
+            "line": 688,
+            "text": "bytes · SHA256"
+        },
+        {
+            "file": "resources/js/ai/instruction-editor.tsx",
+            "line": 672,
+            "text": "v"
+        },
+        {
+            "file": "resources/js/ai/long-text-editor.tsx",
+            "line": 121,
+            "text": "bytes"
+        },
+        {
+            "file": "resources/js/ai/memory.tsx",
+            "line": 876,
+            "text": "· v"
+        },
+        {
+            "file": "resources/js/ai/memory.tsx",
+            "line": 1072,
+            "text": "· v"
+        },
+        {
+            "file": "resources/js/ai/memory.tsx",
+            "line": 1336,
+            "text": "· v"
+        },
+        {
+            "file": "resources/js/ai/project-administration.tsx",
+            "line": 115,
+            "text": "Chat"
+        },
+        {
+            "file": "resources/js/ai/project-context.tsx",
+            "line": 583,
+            "text": "v"
+        },
+        {
+            "file": "resources/js/ai/project-settings.tsx",
+            "line": 441,
+            "text": "v"
+        },
+        {
+            "file": "resources/js/ai/voice-dictation.tsx",
+            "line": 476,
+            "text": "s / 120s"
+        },
+        {
+            "file": "resources/js/ai/voice-settings.tsx",
+            "line": 57,
+            "text": "OpenAI · gpt-transcribe."
+        },
+        {
+            "file": "resources/js/ai/workspace-inheritance.tsx",
+            "line": 203,
+            "text": "v"
+        },
+        {
+            "file": "resources/js/documents/canvas.tsx",
+            "line": 465,
+            "text": "Canvas"
+        },
+        {
+            "file": "resources/js/documents/canvas.tsx",
+            "line": 551,
+            "text": "· v"
+        },
+        {
+            "file": "resources/js/documents/canvas.tsx",
+            "line": 934,
+            "text": "/ 128.000 bytes ·"
+        },
+        {
+            "file": "resources/js/documents/canvas.tsx",
+            "line": 953,
+            "text": "v"
+        },
+        {
+            "file": "resources/js/documents/canvas.tsx",
+            "line": 1250,
+            "text": "· v"
+        },
+        {
+            "file": "resources/js/documents/canvas.tsx",
+            "line": 1341,
+            "text": "URL"
+        },
+        {
+            "file": "resources/js/documents/dock.tsx",
+            "line": 101,
+            "text": "Canvas"
+        },
+        {
+            "file": "resources/js/pages/ai/advanced.tsx",
+            "line": 265,
+            "text": "bytes · SHA-256"
+        },
+        {
+            "file": "resources/js/pages/ai/advanced.tsx",
+            "line": 460,
+            "text": "Skill"
+        },
+        {
+            "file": "resources/js/pages/ai/knowledge.tsx",
+            "line": 172,
+            "text": "PDF:"
+        },
+        {
+            "file": "resources/js/pages/ai/knowledge.tsx",
+            "line": 173,
+            "text": "MiB,"
+        },
+        {
+            "file": "resources/js/pages/ai/knowledge.tsx",
+            "line": 175,
+            "text": "MiB."
+        },
+        {
+            "file": "resources/js/pages/ai/transcriptions.tsx",
+            "line": 239,
+            "text": "OpenAI ·"
+        },
+        {
+            "file": "resources/js/pages/installation/legal.tsx",
+            "line": 178,
+            "text": "· v"
+        },
+        {
+            "file": "resources/js/pages/installation/legal.tsx",
+            "line": 297,
+            "text": "· v"
+        },
+        {
+            "file": "resources/js/pages/installation/legal.tsx",
+            "line": 386,
+            "text": "v"
+        },
+        {
+            "file": "resources/js/pages/management/credit-report.tsx",
+            "line": 127,
+            "text": "· UTC"
+        },
+        {
+            "file": "resources/js/pages/management/economics.tsx",
+            "line": 477,
+            "text": "· v"
+        },
+        {
+            "file": "resources/js/pages/management/economics.tsx",
+            "line": 521,
+            "text": "· v"
+        },
+        {
+            "file": "resources/js/pages/platform/authentication.tsx",
+            "line": 87,
+            "text": "Client ID"
+        },
+        {
+            "file": "resources/js/pages/privacy/preferences.tsx",
+            "line": 219,
+            "text": "· v"
+        },
+        {
+            "file": "resources/js/pages/welcome.tsx",
+            "line": 11,
+            "text": "aiBlue Platform"
+        },
+        {
+            "file": "resources/js/platform/layout.tsx",
+            "line": 84,
+            "text": "aiBlue Platform"
+        },
+        {
+            "file": "resources/js/privacy/public-controls.tsx",
+            "line": 186,
+            "text": "· v"
+        }
+    ]
+}

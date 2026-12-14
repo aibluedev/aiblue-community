@@ -1,0 +1,256 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "aiBlue Platform extension manifest — proposed v0.1",
+  "description": "Metadata only. Validating this document does not authorize or sandbox installed code. SDK 1.0 is a proposed target contract, not a released SDK.",
+  "type": "object",
+  "properties": {
+    "manifest_version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*\\.[a-z][a-z0-9.-]*$",
+      "maxLength": 120
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z.-]+)?$",
+      "maxLength": 80
+    },
+    "kind": {
+      "enum": [
+        "recipe",
+        "trusted-php",
+        "remote"
+      ]
+    },
+    "sdk": {
+      "type": "object",
+      "properties": {
+        "range": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        }
+      },
+      "required": [
+        "range"
+      ],
+      "additionalProperties": false
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "conversations.read",
+          "knowledge.retrieve",
+          "artifacts.write",
+          "tools.invoke"
+        ]
+      },
+      "maxItems": 4,
+      "uniqueItems": true
+    },
+    "recipe": {
+      "type": "object",
+      "properties": {
+        "assistant_templates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*\\.[a-z][a-z0-9.-]*$",
+                "maxLength": 120
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "instructions": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 12000
+              },
+              "output_format": {
+                "enum": [
+                  "markdown",
+                  "json"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "label",
+              "instructions",
+              "output_format"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 20
+        }
+      },
+      "required": [
+        "assistant_templates"
+      ],
+      "additionalProperties": false
+    },
+    "trusted_php": {
+      "type": "object",
+      "properties": {
+        "composer_package": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+/[a-z0-9-]+$",
+          "maxLength": 150
+        },
+        "provider": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 220
+        }
+      },
+      "required": [
+        "composer_package",
+        "provider"
+      ],
+      "additionalProperties": false
+    },
+    "remote": {
+      "type": "object",
+      "properties": {
+        "connector_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*\\.[a-z][a-z0-9.-]*$",
+          "maxLength": 120
+        },
+        "protocol": {
+          "const": "https-json-v1"
+        },
+        "operations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*\\.[a-z][a-z0-9.-]*$",
+            "maxLength": 120
+          },
+          "maxItems": 30,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "connector_id",
+        "protocol",
+        "operations"
+      ],
+      "additionalProperties": false
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 600
+    }
+  },
+  "required": [
+    "manifest_version",
+    "id",
+    "name",
+    "version",
+    "kind",
+    "sdk",
+    "capabilities"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "recipe"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "recipe"
+        ],
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "trusted_php"
+              ]
+            },
+            {
+              "required": [
+                "remote"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "trusted-php"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "trusted_php"
+        ],
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "recipe"
+              ]
+            },
+            {
+              "required": [
+                "remote"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "remote"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "remote"
+        ],
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "recipe"
+              ]
+            },
+            {
+              "required": [
+                "trusted_php"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

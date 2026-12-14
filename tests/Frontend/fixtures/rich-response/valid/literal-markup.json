@@ -1,0 +1,17 @@
+{
+    "schema": "aiblue.rich/1",
+    "type": "cards",
+    "title": "Literal labels stay literal",
+    "items": [
+        {
+            "label": "<img src=x onerror=alert(1)>",
+            "value": "[label](https://example.invalid)",
+            "description": "**literal field**, not Markdown markup"
+        },
+        {
+            "label": "Backticks ` and pipes |",
+            "value": "A & B",
+            "description": "No HTML execution"
+        }
+    ]
+}

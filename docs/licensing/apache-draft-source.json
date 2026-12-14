@@ -1,0 +1,9 @@
+{
+  "status": "draft only, not an effective license grant",
+  "source": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+  "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+  "bytes": 11358,
+  "modified": false,
+  "current_manifest_license": "proprietary",
+  "remaining_owner_decision": "confirm Apache-2.0 selection/scope and legal copyright holder/year; no third-party relicensing or private Core inclusion"
+}

@@ -1,0 +1,14 @@
+{
+    "schema": "aiblue.rich-memo-acceptance-fixtures.v1",
+    "provenance": "Existing original aiblue.rich/1 fixture corpus; verified against original rich-response/SHA256SUMS. No corpus duplication.",
+    "files": {
+        "stream-cases.json": "02c55f833a1fa4a7efd2d25a146cd5e65b96c9d0bdea9062785481ecdda870d5",
+        "valid/table.json": "e3f991fb438d5da3415cff17c8993c54c7f541c1f1eece3bdd04c35df9927714",
+        "valid/callout.json": "0d6b3e48bb7b0f99f36a609b2b2f027b1f8bc6fc44a756da6b5c2f7ff532898f",
+        "valid/chart.json": "0a750f9aae82aa07c9787aab83e207446a7d165e83ae92095d96293d1f625ca3",
+        "valid/diagram.json": "e234bd09dc5e01545a7303aaa5b3ac600e586e8baa696307d471f81a533c6927",
+        "invalid/unknown-version.json": "55a047bcd4bf8c2375d4123f8436de677c331c77865c8f71a2d714f112b7df19",
+        "invalid/malformed.json": "4935576a7db5d85e2d2e3aaf470395c336a3e09e448c290c08beb047eb4a2c67",
+        "invalid/oversize.json": "e2ec9ab8e6e9c5651d3efca1e3296529d02b8505b01ee43d1f54cac577165b3f"
+    }
+}

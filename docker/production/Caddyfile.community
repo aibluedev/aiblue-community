@@ -1,0 +1,12 @@
+{$COMMUNITY_DOMAIN} {
+    encode zstd gzip
+    header {
+        X-Robots-Tag "noindex, nofollow"
+        X-Content-Type-Options nosniff
+        Referrer-Policy no-referrer
+        -Server
+    }
+    reverse_proxy web:80 {
+        flush_interval -1
+    }
+}

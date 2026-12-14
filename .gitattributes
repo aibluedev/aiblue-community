@@ -1,0 +1,17 @@
+* text=auto eol=lf
+
+*.blade.php diff=html
+*.css diff=css
+*.html diff=html
+*.md diff=markdown
+*.php diff=php
+
+CHANGELOG.md export-ignore
+README.md export-ignore
+.github/workflows/browser-tests.yml export-ignore
+
+# PDF fixtures contain byte offsets; never normalize or text-diff them.
+*.pdf binary
+
+# Commercial precompiled modules are not part of the Apache Community source bundle.
+commercial/ export-ignore
